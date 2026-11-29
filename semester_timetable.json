@@ -1,0 +1,1101 @@
+{
+  "branches": {
+    "Y1 CHE": 40,
+    "Y1 CSE": 40,
+    "Y1 EEN": 40,
+    "Y1 ELE": 40,
+    "Y1 MTech ETS": 40,
+    "Y2 CHE": 40,
+    "Y2 CSE": 40,
+    "Y2 EEN": 40,
+    "Y2 MTech ETS": 40,
+    "Y3 CSE": 40,
+    "Y3 EEN": 40
+  },
+  "rooms": {
+    "M4-0-005": 240,
+    "M4-0-006": 80,
+    "M4-0-011": 80,
+    "M4-0-017": 80,
+    "M4-0-019": 80,
+    "M4-0-021": 80,
+    "M4-1-017": 80,
+    "M4-1-011": 80
+  },
+  "days": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday"
+  ],
+  "hours": [
+    8,
+    9,
+    10,
+    11,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "courses": [
+    {
+      "name": "ACHL1000 Introduction to Chemical Engineering",
+      "branches": [
+        "Y2 CHE"
+      ],
+      "hours": 1
+    },
+    {
+      "name": "ACHL1002 Material and Energy Balances",
+      "branches": [
+        "Y2 CHE"
+      ],
+      "hours": 2
+    },
+    {
+      "name": "ACHL2002 Chemical Engineering Thermodynamics",
+      "branches": [
+        "Y2 CHE"
+      ],
+      "hours": 4
+    },
+    {
+      "name": "ACML1001 Structural Insights into Atoms and Molecules",
+      "branches": [
+        "Y1 EEN",
+        "Y1 ELE"
+      ],
+      "hours": 2
+    },
+    {
+      "name": "ACML1002 The Art and Science of Building Molecules and Materials",
+      "branches": [
+        "Y1 CHE",
+        "Y1 CSE",
+        "Y2 EEN"
+      ],
+      "hours": 2
+    },
+    {
+      "name": "ACOL1000 Introduction to Programming",
+      "branches": [
+        "Y1 CHE",
+        "Y1 CSE",
+        "Y1 EEN",
+        "Y1 ELE"
+      ],
+      "hours": 5
+    },
+    {
+      "name": "ACOL1101 Programming with Data Structures",
+      "branches": [
+        "Y2 CSE"
+      ],
+      "hours": 3
+    },
+    {
+      "name": "ACOL2010 Data Science",
+      "branches": [
+        "Y2 CSE"
+      ],
+      "hours": 2
+    },
+    {
+      "name": "ACOL2015 Digital Logic and System Design",
+      "branches": [
+        "Y2 CSE"
+      ],
+      "hours": 3
+    },
+    {
+      "name": "ACOL331 Operating System",
+      "branches": [
+        "Y3 CSE"
+      ],
+      "hours": 3
+    },
+    {
+      "name": "ACOL333 Principles of Artificial Intelligence",
+      "branches": [
+        "Y3 CSE"
+      ],
+      "hours": 3
+    },
+    {
+      "name": "ACOL351 Analysis and Design of Algorithms",
+      "branches": [
+        "Y3 CSE"
+      ],
+      "hours": 4
+    },
+    {
+      "name": "ADAN1100 Life Skills 1",
+      "branches": [
+        "Y1 CHE",
+        "Y1 CSE",
+        "Y1 EEN",
+        "Y1 ELE"
+      ],
+      "hours": 3
+    },
+    {
+      "name": "AELL1000 Introduction to Electrical Engineering",
+      "branches": [
+        "Y1 CHE",
+        "Y1 EEN"
+      ],
+      "hours": 2
+    },
+    {
+      "name": "AENL226 Power Electronics and Power Systems",
+      "branches": [
+        "Y3 EEN"
+      ],
+      "hours": 3
+    },
+    {
+      "name": "AESL2020 Programming with Data Structures",
+      "branches": [
+        "Y2 EEN"
+      ],
+      "hours": 2
+    },
+    {
+      "name": "AESL2060 Circuit Analysis and Control Systems",
+      "branches": [
+        "Y2 EEN"
+      ],
+      "hours": 2
+    },
+    {
+      "name": "AESL2061 Electrical Machines",
+      "branches": [
+        "Y2 EEN"
+      ],
+      "hours": 5
+    },
+    {
+      "name": "AETL701 Basics of Engineering Mathematics",
+      "branches": [
+        "Y1 MTech ETS"
+      ],
+      "hours": 1
+    },
+    {
+      "name": "AETL702 Basics of Thermal Engineering",
+      "branches": [
+        "Y1 MTech ETS"
+      ],
+      "hours": 1
+    },
+    {
+      "name": "AETL703 Basics of Electrical Engineering",
+      "branches": [
+        "Y1 MTech ETS"
+      ],
+      "hours": 2
+    },
+    {
+      "name": "AETL704 Basics of Process Engineering",
+      "branches": [
+        "Y1 MTech ETS"
+      ],
+      "hours": 2
+    },
+    {
+      "name": "AETL712 Energy, Development and Sustainability",
+      "branches": [
+        "Y1 MTech ETS"
+      ],
+      "hours": 2
+    },
+    {
+      "name": "AETL714 Energy Transition",
+      "branches": [
+        "Y1 MTech ETS"
+      ],
+      "hours": 3
+    },
+    {
+      "name": "AETL726 Process Intensification",
+      "branches": [
+        "Y2 MTech ETS"
+      ],
+      "hours": 2
+    },
+    {
+      "name": "AETL728 Energy Efficiency",
+      "branches": [
+        "Y2 MTech ETS"
+      ],
+      "hours": 3
+    },
+    {
+      "name": "AETL739 Energy Policy and Planning",
+      "branches": [
+        "Y2 MTech ETS"
+      ],
+      "hours": 3
+    },
+    {
+      "name": "AETP717 Seminar",
+      "branches": [
+        "Y2 MTech ETS"
+      ],
+      "hours": 2
+    },
+    {
+      "name": "AGRL130 Innovation, Entrepreneurship, and Sustainability",
+      "branches": [
+        "Y3 CSE",
+        "Y3 EEN"
+      ],
+      "hours": 3
+    },
+    {
+      "name": "AHSL2062 Social Psychological Approaches to Health & Wellbeing",
+      "branches": [
+        "Y2 CHE",
+        "Y2 CSE",
+        "Y2 EEN"
+      ],
+      "hours": 2
+    },
+    {
+      "name": "AHSL2675 Environment, Development and Society",
+      "branches": [
+        "Y2 CHE",
+        "Y2 CSE",
+        "Y2 EEN"
+      ],
+      "hours": 3
+    },
+    {
+      "name": "AHUL256 Critical Thinking",
+      "branches": [
+        "Y3 CSE",
+        "Y3 EEN"
+      ],
+      "hours": 5
+    },
+    {
+      "name": "AHUL261 Introduction to Psychology",
+      "branches": [
+        "Y3 CSE",
+        "Y3 EEN"
+      ],
+      "hours": 5
+    },
+    {
+      "name": "AMEL1140 Thermodynamics",
+      "branches": [
+        "Y2 CSE",
+        "Y2 EEN"
+      ],
+      "hours": 3
+    },
+    {
+      "name": "AMLL1001 Introduction to Material Science and Engineering",
+      "branches": [
+        "Y2 CSE",
+        "Y2 EEN"
+      ],
+      "hours": 4
+    },
+    {
+      "name": "AMTL1001 Calculus",
+      "branches": [
+        "Y1 CHE",
+        "Y1 CSE",
+        "Y1 EEN",
+        "Y1 ELE"
+      ],
+      "hours": 5
+    },
+    {
+      "name": "AMTL2006 Introduction to Probability Theory and Stochastic Processes",
+      "branches": [
+        "Y2 CSE"
+      ],
+      "hours": 3
+    },
+    {
+      "name": "AMTL2008 Introduction to Probability and Statistics",
+      "branches": [
+        "Y2 CHE"
+      ],
+      "hours": 3
+    },
+    {
+      "name": "APYL1001 Introduction to Electrodynamics",
+      "branches": [
+        "Y1 CSE",
+        "Y1 ELE"
+      ],
+      "hours": 1
+    },
+    {
+      "name": "ASBL1100 Biology for Engineers: Microbes in Health and Disease",
+      "branches": [
+        "Y2 CHE"
+      ],
+      "hours": 2
+    }
+  ],
+  "source_metadata": {
+    "source": "M4-Room-wise-Schedules-27th Aug- for booking.xlsx",
+    "provisional_counts": {
+      "branch_students": 40,
+      "lecture_hall_capacity": 240,
+      "classroom_capacity": 80
+    },
+    "room_names": {
+      "M4-0-005": "M4-Lecture Hall",
+      "M4-0-006": "M4-Classroom 2",
+      "M4-0-011": "M4-Classroom 3",
+      "M4-0-017": "M4-Classroom 4",
+      "M4-0-019": "M4-Classroom 5",
+      "M4-0-021": "M4-Classroom 6",
+      "M4-1-017": "M4-Classroom 7",
+      "M4-1-011": "M4-Classroom 8",
+      "M4-0-018": "M4-Computer Lab"
+    },
+    "course_details": {
+      "ACHL1000": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 CHE": 60
+        },
+        "observed_rooms": [
+          "M4-0-017"
+        ],
+        "groups_by_cohort": {
+          "Y2 CHE": [
+            "1"
+          ]
+        },
+        "observed_dates": 18
+      },
+      "ACHL1002": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 CHE": 120
+        },
+        "observed_rooms": [
+          "M4-0-017"
+        ],
+        "groups_by_cohort": {
+          "Y2 CHE": [
+            "1"
+          ]
+        },
+        "observed_dates": 36
+      },
+      "ACHL2002": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 CHE": 240
+        },
+        "observed_rooms": [
+          "M4-0-017"
+        ],
+        "groups_by_cohort": {
+          "Y2 CHE": [
+            "1",
+            "2"
+          ]
+        },
+        "observed_dates": 53
+      },
+      "ACML1001": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y1 EEN": 120,
+          "Y1 ELE": 120
+        },
+        "observed_rooms": [
+          "M4-0-011"
+        ],
+        "groups_by_cohort": {
+          "Y1 EEN": [
+            "All groups"
+          ],
+          "Y1 ELE": [
+            "All groups"
+          ]
+        },
+        "observed_dates": 36
+      },
+      "ACML1002": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y1 CHE": 120,
+          "Y1 CSE": 120,
+          "Y2 EEN": 120
+        },
+        "observed_rooms": [
+          "M4-0-005",
+          "M4-0-011"
+        ],
+        "groups_by_cohort": {
+          "Y1 CHE": [
+            "All groups"
+          ],
+          "Y1 CSE": [
+            "All groups"
+          ],
+          "Y2 EEN": [
+            "1"
+          ]
+        },
+        "observed_dates": 36
+      },
+      "ACOL1000": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y1 CHE": 270,
+          "Y1 CSE": 270,
+          "Y1 EEN": 270,
+          "Y1 ELE": 270
+        },
+        "observed_rooms": [
+          "M4-0-005"
+        ],
+        "groups_by_cohort": {
+          "Y1 CHE": [
+            "All groups"
+          ],
+          "Y1 CSE": [
+            "All groups"
+          ],
+          "Y1 EEN": [
+            "All groups"
+          ],
+          "Y1 ELE": [
+            "All groups"
+          ]
+        },
+        "observed_dates": 32
+      },
+      "ACOL1101": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 CSE": 180
+        },
+        "observed_rooms": [
+          "M4-0-021"
+        ],
+        "groups_by_cohort": {
+          "Y2 CSE": [
+            "1"
+          ]
+        },
+        "observed_dates": 53
+      },
+      "ACOL2010": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 CSE": 120
+        },
+        "observed_rooms": [
+          "M4-0-021"
+        ],
+        "groups_by_cohort": {
+          "Y2 CSE": [
+            "1"
+          ]
+        },
+        "observed_dates": 35
+      },
+      "ACOL2015": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 CSE": 180
+        },
+        "observed_rooms": [
+          "M4-0-021"
+        ],
+        "groups_by_cohort": {
+          "Y2 CSE": [
+            "1"
+          ]
+        },
+        "observed_dates": 53
+      },
+      "ACOL331": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y3 CSE": 180
+        },
+        "observed_rooms": [
+          "M4-1-017"
+        ],
+        "groups_by_cohort": {
+          "Y3 CSE": [
+            "1"
+          ]
+        },
+        "observed_dates": 53
+      },
+      "ACOL333": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y3 CSE": 180
+        },
+        "observed_rooms": [
+          "M4-1-017"
+        ],
+        "groups_by_cohort": {
+          "Y3 CSE": [
+            "1"
+          ]
+        },
+        "observed_dates": 53
+      },
+      "ACOL351": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y3 CSE": 240
+        },
+        "observed_rooms": [
+          "M4-0-011",
+          "M4-0-021",
+          "M4-1-017"
+        ],
+        "groups_by_cohort": {
+          "Y3 CSE": [
+            "1"
+          ]
+        },
+        "observed_dates": 71
+      },
+      "ADAN1100": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y1 CHE": 180,
+          "Y1 CSE": 180,
+          "Y1 EEN": 180,
+          "Y1 ELE": 180
+        },
+        "observed_rooms": [
+          "M4-0-005"
+        ],
+        "groups_by_cohort": {
+          "Y1 CHE": [
+            "All groups"
+          ],
+          "Y1 CSE": [
+            "All groups"
+          ],
+          "Y1 EEN": [
+            "All groups"
+          ],
+          "Y1 ELE": [
+            "All groups"
+          ]
+        },
+        "observed_dates": 29
+      },
+      "AELL1000": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y1 CHE": 120,
+          "Y1 EEN": 120
+        },
+        "observed_rooms": [
+          "M4-0-005",
+          "M4-0-006"
+        ],
+        "groups_by_cohort": {
+          "Y1 CHE": [
+            "All groups",
+            "Tutorial"
+          ],
+          "Y1 EEN": [
+            "All groups",
+            "Tutorial"
+          ]
+        },
+        "observed_dates": 34
+      },
+      "AENL226": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y3 EEN": 180
+        },
+        "observed_rooms": [
+          "M4-0-011"
+        ],
+        "groups_by_cohort": {
+          "Y3 EEN": [
+            "1"
+          ]
+        },
+        "observed_dates": 35
+      },
+      "AESL2020": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 EEN": 120
+        },
+        "observed_rooms": [
+          "M4-0-019"
+        ],
+        "groups_by_cohort": {
+          "Y2 EEN": [
+            "1"
+          ]
+        },
+        "observed_dates": 36
+      },
+      "AESL2060": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 EEN": 120
+        },
+        "observed_rooms": [
+          "M4-0-019"
+        ],
+        "groups_by_cohort": {
+          "Y2 EEN": [
+            "1"
+          ]
+        },
+        "observed_dates": 36
+      },
+      "AESL2061": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 EEN": 300
+        },
+        "observed_rooms": [
+          "M4-0-019",
+          "M4-1-011"
+        ],
+        "groups_by_cohort": {
+          "Y2 EEN": [
+            "1"
+          ]
+        },
+        "observed_dates": 70
+      },
+      "AETL701": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y1 MTech ETS": 60
+        },
+        "observed_rooms": [
+          "M4-0-017",
+          "M4-0-021"
+        ],
+        "groups_by_cohort": {
+          "Y1 MTech ETS": [
+            "All"
+          ]
+        },
+        "observed_dates": 18
+      },
+      "AETL702": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y1 MTech ETS": 60
+        },
+        "observed_rooms": [
+          "M4-0-021",
+          "M4-1-017"
+        ],
+        "groups_by_cohort": {
+          "Y1 MTech ETS": [
+            "All"
+          ]
+        },
+        "observed_dates": 18
+      },
+      "AETL703": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y1 MTech ETS": 120
+        },
+        "observed_rooms": [
+          "M4-1-017"
+        ],
+        "groups_by_cohort": {
+          "Y1 MTech ETS": [
+            "All"
+          ]
+        },
+        "observed_dates": 36
+      },
+      "AETL704": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y1 MTech ETS": 120
+        },
+        "observed_rooms": [
+          "M4-0-021",
+          "M4-1-017"
+        ],
+        "groups_by_cohort": {
+          "Y1 MTech ETS": [
+            "All"
+          ]
+        },
+        "observed_dates": 27
+      },
+      "AETL712": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y1 MTech ETS": 90
+        },
+        "observed_rooms": [
+          "M4-0-011"
+        ],
+        "groups_by_cohort": {
+          "Y1 MTech ETS": [
+            "All"
+          ]
+        },
+        "observed_dates": 15
+      },
+      "AETL714": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y1 MTech ETS": 180
+        },
+        "observed_rooms": [
+          "M4-0-019",
+          "M4-1-017"
+        ],
+        "groups_by_cohort": {
+          "Y1 MTech ETS": [
+            "All"
+          ]
+        },
+        "observed_dates": 34
+      },
+      "AETL726": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 MTech ETS": 90
+        },
+        "observed_rooms": [
+          "M4-0-017",
+          "M4-1-011"
+        ],
+        "groups_by_cohort": {
+          "Y2 MTech ETS": [
+            "All"
+          ]
+        },
+        "observed_dates": 18
+      },
+      "AETL728": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 MTech ETS": 180
+        },
+        "observed_rooms": [
+          "M4-0-017",
+          "M4-1-017"
+        ],
+        "groups_by_cohort": {
+          "Y2 MTech ETS": [
+            "All"
+          ]
+        },
+        "observed_dates": 35
+      },
+      "AETL739": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 MTech ETS": 180
+        },
+        "observed_rooms": [
+          "M4-0-021",
+          "M4-1-011"
+        ],
+        "groups_by_cohort": {
+          "Y2 MTech ETS": [
+            "All"
+          ]
+        },
+        "observed_dates": 33
+      },
+      "AETP717": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 MTech ETS": 120
+        },
+        "observed_rooms": [
+          "M4-1-011"
+        ],
+        "groups_by_cohort": {
+          "Y2 MTech ETS": [
+            "All"
+          ]
+        },
+        "observed_dates": 16
+      },
+      "AGRL130": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y3 CSE": 180,
+          "Y3 EEN": 180
+        },
+        "observed_rooms": [
+          "M4-0-011"
+        ],
+        "groups_by_cohort": {
+          "Y3 CSE": [
+            "1"
+          ],
+          "Y3 EEN": [
+            "1"
+          ]
+        },
+        "observed_dates": 14
+      },
+      "AHSL2062": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 CHE": 90,
+          "Y2 CSE": 90,
+          "Y2 EEN": 90
+        },
+        "observed_rooms": [
+          "M4-1-011"
+        ],
+        "groups_by_cohort": {
+          "Y2 CHE": [
+            "1"
+          ],
+          "Y2 CSE": [
+            "1"
+          ],
+          "Y2 EEN": [
+            "1"
+          ]
+        },
+        "observed_dates": 1
+      },
+      "AHSL2675": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 CHE": 180,
+          "Y2 CSE": 180,
+          "Y2 EEN": 180
+        },
+        "observed_rooms": [
+          "M4-0-021",
+          "M4-1-011",
+          "M4-1-017"
+        ],
+        "groups_by_cohort": {
+          "Y2 CHE": [
+            "1"
+          ],
+          "Y2 CSE": [
+            "1"
+          ],
+          "Y2 EEN": [
+            "1"
+          ]
+        },
+        "observed_dates": 35
+      },
+      "AHUL256": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y3 CSE": 240,
+          "Y3 EEN": 300
+        },
+        "observed_rooms": [
+          "M4-0-011",
+          "M4-1-017"
+        ],
+        "groups_by_cohort": {
+          "Y3 CSE": [
+            "1"
+          ],
+          "Y3 EEN": [
+            "1",
+            "2"
+          ]
+        },
+        "observed_dates": 53
+      },
+      "AHUL261": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y3 CSE": 240,
+          "Y3 EEN": 300
+        },
+        "observed_rooms": [
+          "M4-0-011",
+          "M4-1-017"
+        ],
+        "groups_by_cohort": {
+          "Y3 CSE": [
+            "1"
+          ],
+          "Y3 EEN": [
+            "1",
+            "2"
+          ]
+        },
+        "observed_dates": 54
+      },
+      "AMEL1140": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 CSE": 90,
+          "Y2 EEN": 180
+        },
+        "observed_rooms": [
+          "M4-0-019"
+        ],
+        "groups_by_cohort": {
+          "Y2 CSE": [
+            "1"
+          ],
+          "Y2 EEN": [
+            "1"
+          ]
+        },
+        "observed_dates": 35
+      },
+      "AMLL1001": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 CSE": 240,
+          "Y2 EEN": 180
+        },
+        "observed_rooms": [
+          "M4-0-006",
+          "M4-0-011",
+          "M4-0-019",
+          "M4-1-011"
+        ],
+        "groups_by_cohort": {
+          "Y2 CSE": [
+            "1"
+          ],
+          "Y2 EEN": [
+            "1",
+            "2"
+          ]
+        },
+        "observed_dates": 53
+      },
+      "AMTL1001": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y1 CHE": 270,
+          "Y1 CSE": 270,
+          "Y1 EEN": 270,
+          "Y1 ELE": 270
+        },
+        "observed_rooms": [
+          "M4-0-005"
+        ],
+        "groups_by_cohort": {
+          "Y1 CHE": [
+            "All groups"
+          ],
+          "Y1 CSE": [
+            "All groups"
+          ],
+          "Y1 EEN": [
+            "All groups"
+          ],
+          "Y1 ELE": [
+            "All groups"
+          ]
+        },
+        "observed_dates": 45
+      },
+      "AMTL2006": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 CSE": 180
+        },
+        "observed_rooms": [
+          "M4-0-021"
+        ],
+        "groups_by_cohort": {
+          "Y2 CSE": [
+            "1"
+          ]
+        },
+        "observed_dates": 35
+      },
+      "AMTL2008": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 CHE": 180
+        },
+        "observed_rooms": [
+          "M4-0-017"
+        ],
+        "groups_by_cohort": {
+          "Y2 CHE": [
+            "1",
+            "2"
+          ]
+        },
+        "observed_dates": 35
+      },
+      "APYL1001": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y1 CSE": 60,
+          "Y1 ELE": 60
+        },
+        "observed_rooms": [
+          "M4-0-005"
+        ],
+        "groups_by_cohort": {
+          "Y1 CSE": [
+            "All groups"
+          ],
+          "Y1 ELE": [
+            "All groups"
+          ]
+        },
+        "observed_dates": 16
+      },
+      "ASBL1100": {
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 CHE": 120
+        },
+        "observed_rooms": [
+          "M4-0-017"
+        ],
+        "groups_by_cohort": {
+          "Y2 CHE": [
+            "1"
+          ]
+        },
+        "observed_dates": 36
+      }
+    },
+    "excluded_lab_only_courses": {
+      "ACHL2001": {
+        "course": {
+          "name": "ACHL2001 Numerical Analysis for Chemical Engineers",
+          "branches": [
+            "Y2 CHE"
+          ],
+          "hours": 2
+        },
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 CHE": 120
+        },
+        "observed_rooms": [
+          "M4-0-018"
+        ],
+        "groups_by_cohort": {
+          "Y2 CHE": [
+            "2"
+          ]
+        },
+        "observed_dates": 19
+      },
+      "AETP715": {
+        "course": {
+          "name": "AETP715 Clean Energy Technologies Laboratory",
+          "branches": [
+            "Y2 MTech ETS"
+          ],
+          "hours": 3
+        },
+        "weekly_booked_minutes_by_cohort": {
+          "Y2 MTech ETS": 180
+        },
+        "observed_rooms": [
+          "M4-0-018"
+        ],
+        "groups_by_cohort": {
+          "Y2 MTech ETS": [
+            "All"
+          ]
+        },
+        "observed_dates": 18
+      }
+    },
+    "unresolved_code_only_bookings": {},
+    "limitations": [
+      "Room capacities and student counts are not in the workbook; all numeric counts are placeholders.",
+      "Weekly hours are estimated from the modal nonempty weekly booked duration per cohort (rounded to half-hour blocks, then up to whole hours); maximum across cohorts used. Code-only bookings cannot reliably be attributed to cohorts and may cause undercounts.",
+      "Same-code offerings merged across cohorts, even when separately taught; group-specific scheduling, electives and room types not supported by current planner.",
+      "Computer lab and lab-only courses excluded from active inputs because scheduler cannot enforce room types.",
+      "Working hours expanded to 08:00–20:00 to accommodate evening teaching; 12–14 blocked as requested.",
+      "Structured academic course bookings only; ad hoc workshops, quizzes and meetings excluded."
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "branches": {"CSE": 40, "ECE": 40, "Mechanical": 40},
+  "rooms": {"R101": 40, "R102": 50, "R103": 80, "R104": 150},
+  "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+  "hours": [9, 10, 11, 14, 15, 16],
+  "courses": [
+    {"name":"Mathematics","branches":["CSE","ECE","Mechanical"],"hours":3},
+    {"name":"Humanities","branches":["CSE","ECE","Mechanical"],"hours":3},
+    {"name":"Probability","branches":["CSE","ECE"],"hours":3},
+    {"name":"DSA","branches":["CSE"],"hours":3},
+    {"name":"Architecture","branches":["CSE"],"hours":3},
+    {"name":"Discrete Maths","branches":["CSE"],"hours":3},
+    {"name":"Electronics","branches":["ECE"],"hours":3},
+    {"name":"Circuits","branches":["ECE"],"hours":3},
+    {"name":"Communication","branches":["ECE"],"hours":3},
+    {"name":"Thermodynamics","branches":["Mechanical"],"hours":3},
+    {"name":"Manufacturing","branches":["Mechanical"],"hours":3},
+    {"name":"Mechanics","branches":["Mechanical"],"hours":3},
+    {"name":"Materials","branches":["Mechanical"],"hours":3}
+  ]
+}

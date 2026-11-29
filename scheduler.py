@@ -1,0 +1,106 @@
+"""Constraint scheduling with group-level conflict graph and contiguous sessions."""
+from collections import defaultdict, Counter
+from itertools import combinations
+import heapq, random, time
+DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday']
+HOURS=[9,10,11,14,15,16]
+def slots_for(config):
+    return [(d,h) for d in config.get('days',DAYS) for h in sorted(config.get('hours',HOURS)) if not (d.lower() in ('fri','friday') and h>=12)]
+def span(day,h,duration): return {(day,h+i) for i in range(duration)}
+def prepare(config):
+    branches,rooms,rows=(config[k] for k in ('branches','rooms','courses'))
+    if not branches or not rooms or not rows: raise ValueError('Empty configuration')
+    for m in (branches,rooms):
+        if any(not k.strip() or type(v)!=int or v<=0 for k,v in m.items()): raise ValueError('Invalid name or count')
+    days=config.get('days',DAYS); hours=config.get('hours',HOURS)
+    if not days or not hours or len(set(days))!=len(days) or len(set(hours))!=len(hours) or any(type(h)!=int or not 0<=h<=23 or 12<=h<14 for h in hours): raise ValueError('Invalid teaching hours')
+    slots=slots_for(config); valid=set(slots); types=config.get('room_types',{}); groups=config.get('groups',{}); by={}
+    for b,g in groups.items():
+        if b not in branches or not g or any(type(n)!=int or n<=0 for n in g.values()) or sum(g.values())!=branches[b]: raise ValueError('Group counts must sum to branch size: '+b)
+    for c in rows:
+        name=c['name']; bs=set(c['branches']); n=c['hours']; duration=c.get('duration',1); kind=c.get('room_type','classroom'); selected=c.get('groups',{})
+        if not name or name in by or not bs or not bs<=branches.keys() or type(n)!=int or n<1 or type(duration)!=int or duration<1 or n%duration: raise ValueError('Invalid course/session: '+name)
+        if not set(selected)<=bs: raise ValueError('Invalid group branch: '+name)
+        audience=set(); count=0
+        for b in bs:
+            g=groups.get(b,{'All':branches[b]}); chosen=selected.get(b,list(g))
+            if not chosen or not set(chosen)<=g.keys(): raise ValueError('Unknown group: '+name)
+            audience.update((b,k) for k in chosen); count+=sum(g[k] for k in set(chosen))
+        count=c.get('students',count); ids=set(c.get('student_ids',[]))
+        if type(count)!=int or count<=0 or count<len(ids): raise ValueError('Invalid enrolment: '+name)
+        allowed=set(c.get('allowed_rooms',rooms)); eligible=sorted([r for r in rooms if r in allowed and rooms[r]>=count and types.get(r,'classroom')==kind],key=lambda r:(rooms[r],r))
+        starts=[(d,h) for d,h in slots if span(d,h,duration)<=valid]
+        if not eligible or not starts: raise ValueError('No suitable room or contiguous time for '+name)
+        by[name]=dict(branches=bs,audience=audience,hours=n,duration=duration,students=count,student_ids=ids,rooms=eligible,starts=starts,room_type=kind)
+    graph={c:set() for c in by}
+    for a,b in combinations(by,2):
+        if by[a]['audience']&by[b]['audience'] or by[a]['student_ids']&by[b]['student_ids']: graph[a].add(b);graph[b].add(a)
+    for g in set().union(*(v['audience'] for v in by.values())):
+        if sum(v['hours'] for v in by.values() if g in v['audience'])>len(slots): raise ValueError('Too many hours for '+str(g))
+    return by,graph,slots
+
+def quality(config,schedule):
+    courses,_,slots=prepare(config); daily=defaultdict(set); cd=Counter(); waste=seats=0
+    for a in schedule:
+        c=courses[a['course']]; d,h,r=a['day'],a['hour'],a['room']; dur=c['duration']; cd[a['course'],d]+=1; seats+=config['rooms'][r]*dur; waste+=(config['rooms'][r]-c['students'])*dur
+        for g in c['audience']: daily[g,d].update(range(h,h+dur))
+    gaps=sum(sum(min(hs)<h<max(hs) and h not in hs for dd,h in slots if dd==d) for (g,d),hs in daily.items() if hs); repeats=sum(max(0,n-1) for n in cd.values()); days=config.get('days',DAYS)
+    imbalance=sum((len(daily[g,d])-sum(c['hours'] for c in courses.values() if g in c['audience'])/len(days))**2 for g in set().union(*(c['audience'] for c in courses.values())) for d in days)
+    return dict(gaps=gaps,same_day_repeats=repeats,imbalance=round(imbalance,2),unused_seats=waste,seat_utilisation=round(100*(1-waste/seats),1) if seats else 0,score=round(5*gaps+12*repeats+2*imbalance+.03*waste,2))
+def validate(config,schedule):
+    courses,graph,slots=prepare(config); errors=[]; occupied=defaultdict(set); used=set(); counts=Counter()
+    for a in schedule:
+        c,d,h,r=(a[k] for k in ('course','day','hour','room'))
+        if c not in courses or r not in config['rooms'] or (d,h) not in courses[c]['starts']: errors.append(f'Invalid assignment: {a}');continue
+        v=courses[c]; counts[c]+=v['duration']
+        if r not in v['rooms']: errors.append(f'Room type/capacity violation: {a}')
+        for s in span(d,h,v['duration']):
+            if (*s,r) in used: errors.append(f'Room collision: {a}')
+            if occupied[s]&(graph[c]|{c}): errors.append(f'Course collision: {a}')
+            used.add((*s,r));occupied[s].add(c)
+    for c,v in courses.items():
+        if counts[c]!=v['hours']: errors.append(f'{c}: {counts[c]} of {v["hours"]} hours')
+    return errors
+
+def solve(config,attempts=12,node_limit=15000,seed=42,seconds=15):
+    courses,graph,slots=prepare(config); rng=random.Random(seed); deadline=time.monotonic()+seconds; best=None; bestscore=float('inf'); nodes=completed=0; proven=False
+    for attempt in range(attempts):
+        if time.monotonic()>=deadline: break
+        occupied=defaultdict(set); used=set(); daily=defaultdict(Counter); cd=Counter(); remaining={c:v['hours']//v['duration'] for c,v in courses.items()}; schedule=[]; local=0; cutoff=False
+        candidates={c:[(d,h,r,tuple((d,h+i) for i in range(v['duration']))) for d,h in v['starts'] for r in v['rooms']] for c,v in courses.items()}; conflicts={c:graph[c]|{c} for c in courses}
+        def search():
+            nonlocal local,cutoff
+            if not any(remaining.values()): return True
+            if local>=node_limit or time.monotonic()>=deadline: cutoff=True;return False
+            local+=1; heap=[]; domains={}
+            for c,n in remaining.items():
+                if not n: continue
+                opts=[p for p in candidates[c] if all(not occupied[s]&conflicts[c] and (*s,p[2]) not in used for s in p[3])]; distinct=len({(p[0],p[1]) for p in opts})
+                if distinct<n:return False
+                domains[c]=opts;heapq.heappush(heap,(distinct-n,len(opts),-len(graph[c]),-courses[c]['duration'],rng.random(),c))
+            c=heapq.heappop(heap)[-1];v=courses[c]
+            def rank(p):
+                d,h,r,ss=p; return 12*cd[c,d]+.03*(config['rooms'][r]-v['students'])+sum(2*len(daily[g,d]) for g in v['audience'])+rng.random()*(1+attempt%5*3)
+            for d,h,r,ss in sorted(domains[c],key=rank):
+                for s in ss:
+                    occupied[s].add(c);used.add((*s,r))
+                    for g in v['audience']:daily[g,d][s[1]]+=1
+                cd[c,d]+=1;remaining[c]-=1;schedule.append(dict(course=c,day=d,hour=h,room=r))
+                if search():return True
+                schedule.pop();remaining[c]+=1;cd[c,d]-=1
+                for s in ss:
+                    occupied[s].remove(c);used.remove((*s,r))
+                    for g in v['audience']:
+                        daily[g,d][s[1]]-=1
+                        if not daily[g,d][s[1]]:del daily[g,d][s[1]]
+                if cutoff:return False
+            return False
+        ok=search();nodes+=local
+        if ok:
+            completed+=1;q=quality(config,schedule)['score']
+            if q<bestscore:best=list(schedule);bestscore=q
+        elif not cutoff:proven=True;break
+    if best is None:return dict(status='infeasible' if proven else 'search_limit',schedule=[],nodes=nodes,successful_attempts=completed)
+    best.sort(key=lambda a:(config.get('days',DAYS).index(a['day']),a['hour'],a['room']))
+    assert not validate(config,best)
+    return dict(status='valid',schedule=best,quality=quality(config,best),nodes=nodes,successful_attempts=completed)
