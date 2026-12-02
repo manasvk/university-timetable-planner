@@ -1,17 +1,18 @@
 # University Timetable Planner
 
-Python DSA project. The scheduling engine uses only the standard library. The optional Streamlit interface uses pandas and Streamlit.
+Python DSA project with a Tkinter desktop interface and a standard-library scheduling engine.
 
 ## Run
 
-Open a terminal in this folder, then run:
+Open a terminal in this folder and run:
 
 ```
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
+python desktop.py
 ```
 
-For a dependency-free command-line version:
+On Windows, you can also double-click `Launch_GUI.bat`. No pip packages are required. On Linux, install your distribution's Tkinter package if Python does not include it.
+
+To run the command-line scheduler and tests:
 
 ```
 python run.py example.json
@@ -41,7 +42,7 @@ Let C be courses, S time slots, R rooms, L total lecture occurrences, and D maxi
 ## Files
 
 - scheduler.py: scheduling, scoring, validation
-- app.py: editable browser interface, branch/room/master views and exports
+- desktop.py: timetable editing, branch/group/room/master views, and CSV export
 - run.py: standard-library CLI
 - example.json: three branches, 13 unique courses, four rooms
 - example_result.json: actual generated sample
