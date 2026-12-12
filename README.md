@@ -10,7 +10,7 @@ Open a terminal in this folder and run:
 python desktop.py
 ```
 
-On Windows, you can also double-click `Launch_GUI.bat`. No pip packages are required. On Linux, install your distribution's Tkinter package if Python does not include it.
+On Windows, you can also double-click `Launch_GUI.bat`. Excel import and export need one package: `python -m pip install -r requirements.txt`. Everything else uses the standard library. On Linux, install your distribution's Tkinter package if Python does not include it.
 
 To run the command-line scheduler and tests:
 
@@ -21,11 +21,57 @@ python -m unittest -v
 
 ## Configuration
 
-Enter branch sizes, classroom capacities and unique courses with weekly hours and participating branches. Shared courses appear once in the input and once per lecture in the master schedule. Default student count is the sum of participating branches; optional `students` overrides this for partial enrolment. Optional `student_ids` lists identify individual cross-branch conflicts. Provide complete enrolments if such conflicts must be guaranteed. Branch-level conflicts are always enforced (conservative for electives). Default week: Monday–Friday, 9–17, one-hour slots, lunch 12–14. No faculty constraints or lecture blocks longer than one hour are implemented.
+Enter branch sizes, classroom capacities and unique courses with weekly hours and participating branches. Shared courses appear once in the input and once per lecture in the master schedule. Default student count is the sum of participating branches; optional `students` overrides this for partial enrolment. Optional `student_ids` lists identify individual cross-branch conflicts. Provide complete enrolments if such conflicts must be guaranteed. Branch-level conflicts are always enforced (conservative for electives). Default week: Monday–Friday, 9–17, lunch 12–14. A course may list `faculty`; nobody is placed in two sessions at once, whichever cohorts or years the courses belong to. Sessions are at least one hour and may be 1.5 hours (80 minutes) or longer.
+
+## Course offerings import
+
+**Import course offerings** reads an `.xlsx` or `.csv` file with one row per course and programme (see `offerings_template.csv`). It replaces cohorts and courses, and keeps the configured rooms, days and hours.
+
+| Column | Use |
+| --- | --- |
+| Level / Program, Semester | Cohort, e.g. semester 4 Energy Engineering is `S4 EEN` |
+| Course Code, Course Title / Offering | Rows with the same code and L-T-P are taught together, including across programmes and semesters |
+| L, T, P | Weekly lecture, tutorial and practical hours |
+| No. of students | Added up across programmes for shared courses |
+| Course type | `Elective` marks the course as an elective for the programme on that row. Blank is treated as required |
+| No. of groups for tutorial/Practical | Total groups for the course across all programmes. Blank uses as few as fit the largest room |
+| Faculty | Separate co-teachers with `;`. May instead be on another sheet with Course Code and Faculty columns |
+| Tutorial faculty, Lab faculty | Optional; default to Faculty |
+| Lecture split | Optional, e.g. `2x80` or `2+1`. Default is one-hour classes |
+| Lab rooms | Optional list of rooms that suit the practical |
+
+Lectures default to one-hour classes, tutorials are one-hour classes per group, and a practical is one block per group (blocks of 3 hours or less when P is above 4). Tutorial and practical groups are taken to be consecutive slices of each cohort's roll list, so groups of different courses may run in parallel only when they share no students. Check this against how groups are really allotted, especially for electives. Courses with no faculty listed are scheduled without a faculty check, and the import says which.
+
+Two different offerings may overlap when both are marked elective for every cohort whose students would otherwise have a timetable clash. If either offering is required for any of those cohorts, the overlap is blocked. Room bookings, faculty clashes, and any explicitly supplied student IDs are checked as usual. In **Configure → Courses**, the **Elective cohorts** column lists the imported flags and accepts comma-separated cohort names.
+
+Click **Semester** or **Programme** in the Courses table to sort. A shared course lists all its participating semesters and programmes in the same row. The cohort timetable export gives each semester and programme combination its own sheet.
+
+## Editing the timetable
+
+The timetable and its grid exports use 30-minute cells. To schedule a course with three weekly hours as two meetings, select it in **Configure → Courses**, click **Split into 2 × 90 min**, then generate. Each meeting reserves three cells. For offers imported from Excel, a `2x80` lecture split also reserves two 90-minute blocks and reports 80 minutes of teaching per meeting in the exports.
+
+Drag a class to move it to another day and time in its current room. Dragging any part of a multi-slot class moves the entire session. A blocked drop or a drop onto another class opens **Move class**, where you can choose another room, swap day, time and room with a selected class, or use **Move here and reschedule** to choose where each displaced class goes. You can also open **Move options** from a class's placement dialog. Cancel discards staged moves. **Undo** reverses the whole rearrangement in one step.
+
+In **Move class**, choose a day and start time to see all rooms at once, with available rooms listed first. An optional date in `YYYY-MM-DD` format selects the matching weekday in the recurring timetable.
+
+When you first generate a timetable, enter the start and end week dates. The timetable opens on Week 1, and the dropdown lists every dated week in the range. Choose a week and use **Add one-off class** or click an empty cell to add a class for that date only. A one-off can be moved or deleted in its dated week. Use **Timetable file → Edit recurring classes** for changes that apply to every week. **Semester weeks** changes the range, and **Save timetable** stores it with the schedule and one-offs.
+
+Use **Timetable file → Clear selected week** to empty just that week, including its one-offs. You can add new one-offs to the empty week or use **Undo** to restore it. Saved timetables and dated exports respect cleared weeks.
+
+## Exports
+
+**Export all** writes a new folder containing:
+
+- `room_schedule_staff.xlsx`: a sheet per room with half-hour columns. Give a date range for a row per date. The weekly schedule repeats and each one-off appears only on its date. Leave dates blank for a single typical week. Holidays and exam weeks are not removed.
+- `timetable_by_cohort.xlsx`: the grid for each cohort, with simultaneous sessions listed together in each cell.
+- `faculty_schedule.xlsx`: all faculty in one filterable list, then a sheet per person.
+- `faculty_csv/`: one CSV per faculty member.
+
+The cohort and faculty exports follow the selected week, including its one-offs. To export their recurring schedules, use **Timetable file → Edit recurring classes** before exporting.
 
 ## Algorithm
 
-1. Construct a conflict graph using sets and adjacency lists. Courses sharing a branch or a supplied student ID are adjacent.
+1. Construct a conflict graph using sets and adjacency lists. Courses sharing a student group, a faculty member or a supplied student ID are adjacent.
 2. Precompute eligible rooms by capacity and check basic feasibility bounds.
 3. Maintain room occupancy, course occupancy, branch daily slots, and remaining lecture counts.
 4. Compute currently legal (slot, room) pairs for each unfinished course. A min-heap prioritises smallest slot slack (legal slots minus required lectures), then fewest placements, then high graph degree and enrolment.
@@ -42,10 +88,12 @@ Let C be courses, S time slots, R rooms, L total lecture occurrences, and D maxi
 ## Files
 
 - scheduler.py: scheduling, scoring, validation
-- desktop.py: timetable editing, branch/group/room/master views, and CSV export
+- desktop.py: timetable editing, branch/group/faculty/room/master views, and export
+- offerings.py: course offerings sheet to configuration
+- exports.py: room-wise, cohort and faculty workbooks and faculty CSVs
 - run.py: standard-library CLI
 - example.json: three branches, 13 unique courses, four rooms
 - example_result.json: actual generated sample
-- test_scheduler.py: automated tests
+- test_*.py: automated tests
 
 The example is illustrative, not actual college data. No globally optimal schedule is guaranteed.

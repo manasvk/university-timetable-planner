@@ -32,6 +32,17 @@
     "M3-1-031": 40,
     "M4-0-018": 40
   },
+  "room_names": {
+    "M4-0-005": "M4-Lecture Hall",
+    "M4-0-006": "M4-Classroom 2",
+    "M4-0-011": "M4-Classroom 3",
+    "M4-0-017": "M4-Classroom 4",
+    "M4-0-019": "M4-Classroom 5",
+    "M4-0-021": "M4-Classroom 6",
+    "M4-1-017": "M4-Classroom 7",
+    "M4-1-011": "M4-Classroom 8",
+    "M4-0-018": "M4-Computer Lab"
+  },
   "days": [
     "Monday",
     "Tuesday",
