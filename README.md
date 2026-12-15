@@ -31,16 +31,20 @@ Enter branch sizes, classroom capacities and unique courses with weekly hours an
 | --- | --- |
 | Level / Program, Semester | Cohort, e.g. semester 4 Energy Engineering is `S4 EEN` |
 | Course Code, Course Title / Offering | Rows with the same code and L-T-P are taught together, including across programmes and semesters |
-| L, T, P | Weekly lecture, tutorial and practical hours |
+| L, T, P | Weekly lecture, tutorial and practical hours **per group** in half-hour increments. Zero skips that activity |
 | No. of students | Added up across programmes for shared courses |
 | Course type | `Elective` marks the course as an elective for the programme on that row. Blank is treated as required |
-| No. of groups for tutorial/Practical | Total groups for the course across all programmes. Blank uses as few as fit the largest room |
+| Lecture groups | Total lecture sections across the shared offering. Blank gives one shared lecture section. Use the same count if you fill several rows for the offering |
+| Tutorial groups per programme | Number of tutorial sections for the programme and semester on that row. Fill every row of the offering to set tutorial groups explicitly |
+| Practical groups per programme | Number of lab sections for the programme and semester on that row. Fill every row of the offering to set practical groups explicitly |
+| No. of groups for tutorial/Practical, Groups per programme | Older combined columns still work for a component with no explicit count. When all group columns for that component are blank, tutorials and labs use as few groups as fit the largest room |
+| Offering section | Optional. Use distinct values to keep classes with the same code and L-T-P separate. Use the same value on all rows sharing a lecture |
 | Faculty | Separate co-teachers with `;`. May instead be on another sheet with Course Code and Faculty columns |
 | Tutorial faculty, Lab faculty | Optional; default to Faculty |
 | Lecture split | Optional, e.g. `2x80` or `2+1`. Default is one-hour classes |
 | Lab rooms | Optional list of rooms that suit the practical |
 
-Lectures default to one-hour classes, tutorials are one-hour classes per group, and a practical is one block per group (blocks of 3 hours or less when P is above 4). Tutorial and practical groups are taken to be consecutive slices of each cohort's roll list, so groups of different courses may run in parallel only when they share no students. Check this against how groups are really allotted, especially for electives. Courses with no faculty listed are scheduled without a faculty check, and the import says which.
+For example, with L–T–P of 3–1–2 and lecture, tutorial and practical group counts of 1, 2 and 3, the app schedules one lecture section with three hours per week, two tutorial sections with one hour each, and three lab sections with two hours each. Lectures and tutorials normally use one-hour meetings. A practical of up to four hours normally stays in one block. The scheduler assumes groups occupy consecutive parts of the roll list and checks for clashes even when the sections for different activities divide the cohort differently. Courses with no faculty listed are scheduled without a faculty check, and the import says which.
 
 Two different offerings may overlap when both are marked elective for every cohort whose students would otherwise have a timetable clash. If either offering is required for any of those cohorts, the overlap is blocked. Room bookings, faculty clashes, and any explicitly supplied student IDs are checked as usual. In **Configure → Courses**, the **Elective cohorts** column lists the imported flags and accepts comma-separated cohort names.
 

@@ -141,6 +141,67 @@ class ImportTests(unittest.TestCase):
         self.assertTrue(any('No faculty listed' in n for n in notes))
         prepare(config)
 
+    def test_shared_lecture_keeps_each_programmes_two_sections(self):
+        rows = [row(programme, 1, 'ABCL1001', (1, 1, 2), 40, '', 2, 'First intake')
+                for programme in (CHE, EEN)]
+        rows.append(row(CHE, 3, 'ABCL1001', (1, 1, 2), 40, '', 2, 'Second intake'))
+        path = write_csv(self.folder, rows, extra=['Groups per programme', 'Offering section'])
+        config, _ = build_config(path, BASE)
+        self.assertEqual(config['groups'], {cohort: {'G1': 20, 'G2': 20}
+                                            for cohort in ('S1 CHE', 'S1 EEN', 'S3 CHE')})
+        lectures = [course for course in config['courses'] if course['name'].endswith('[Lecture]')]
+        self.assertEqual([(course['branches'], course['students']) for course in lectures],
+                         [(['S1 CHE', 'S1 EEN'], 80), (['S3 CHE'], 40)])
+        for label in ('Tutorial', 'Lab'):
+            sections = [course for course in config['courses'] if f'[{label} ' in course['name']]
+            self.assertEqual(len(sections), 6)
+            self.assertEqual({(branch, tuple(course['groups'][branch]), course['students'])
+                              for course in sections for branch in course['branches']},
+                             {(cohort, (group,), 20)
+                              for cohort in config['groups'] for group in ('G1', 'G2')})
+            self.assertTrue(all(len(course['branches']) == 1 for course in sections))
+        prepare(config)
+
+    def test_each_component_has_its_own_groups_and_weekly_hours(self):
+        path = write_csv(self.folder, [row(CHE, 1, 'ABCL1001', (3, 1, 2), 60, '', 2, 3, 4)],
+                         extra=['Lecture groups', 'Tutorial groups per programme', 'Practical groups per programme'])
+        config, _ = build_config(path, BASE)
+        courses, graph, _ = prepare(config)
+        for label, count, hours, room_type in [('Lecture', 2, 3, 'classroom'),
+                                                ('Tutorial', 3, 1, 'classroom'), ('Lab', 4, 2, 'lab')]:
+            sections = [c for name, c in courses.items() if f'[{label} ' in name]
+            self.assertEqual(len(sections), count)
+            self.assertTrue(all(c['hours'] == hours and c['room_type'] == room_type for c in sections))
+            self.assertEqual(sum(c['students'] for c in sections), 60)
+            for group in config['groups']['S1 CHE']:
+                self.assertEqual(sum(('S1 CHE', group) in c['audience'] for c in sections), 1)
+        lecture = next(name for name in courses if '[Lecture G1]' in name)
+        tutorial = next(name for name in courses if '[Tutorial S1 CHE G2]' in name)
+        self.assertIn(tutorial, graph[lecture])
+        result = solve(config, attempts=1)
+        self.assertEqual(result['status'], 'valid')
+        self.assertEqual(len(result['schedule']), 13)
+        self.assertEqual(validate(config, result['schedule']), [])
+
+    def test_shared_lecture_groups_fit_rooms_and_can_span_cohorts(self):
+        path = write_csv(self.folder, [
+            row(CHE, 1, 'ABCL1001', (1, 0, 0), 55, '', 2),
+            row(EEN, 3, 'ABCL1001', (1, 0, 0), 35, '', ''),
+        ], extra=['Lecture groups'])
+        config, _ = build_config(path, dict(BASE, rooms={'R1': 50}))
+        self.assertEqual([course['students'] for course in config['courses']], [45, 45])
+        self.assertEqual(config['courses'][1]['branches'], ['S1 CHE', 'S3 EEN'])
+        prepare(config)
+
+    def test_half_hour_values_are_scheduled_without_rounding(self):
+        path = write_csv(self.folder, [row(CHE, 1, 'ABCL1001', (.5, 0, .5), 20)])
+        config, _ = build_config(path, BASE)
+        self.assertEqual([(course['hours'], course['duration']) for course in config['courses']],
+                         [(.5, .5), (.5, .5)])
+        result = solve(config, attempts=1)
+        self.assertEqual(result['status'], 'valid')
+        self.assertEqual(validate(config, result['schedule']), [])
+
     def test_same_programme_in_consecutive_semesters_remains_two_cohorts(self):
         source = write_csv(self.folder, [row(CHE, 3, 'ACHL1001', (1, 0, 0), 19),
                                          row(CHE, 4, 'ACHL1001', (1, 0, 0), 2)])

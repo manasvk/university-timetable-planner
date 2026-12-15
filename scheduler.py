@@ -25,7 +25,7 @@ def display_hours(config):
                   | {12, 12.5, 13, 13.5})
 
 def starts_for(config,duration):
-    """Whole-hour sessions start on the hour; 1.5 or 2.5 hour sessions may also start on the half hour."""
+    """Whole-hour sessions start on the hour; fractional sessions may also start on the half hour."""
     open_time=teaching_time(config); days=config.get('days',DAYS)
     times=slots_for(config) if float(duration).is_integer() else sorted(open_time,key=lambda x:(days.index(x[0]),x[1]))
     return [(d,h) for d,h in times if span(d,h,duration)<=open_time]
@@ -41,8 +41,8 @@ def faculty_names(config):
             if faculty_key(f): names.setdefault(faculty_key(f),f.strip())
     return names
 def series_name(name):
-    """'[Lecture 1]' and '[Lecture 2]' are parts of the same lecture series."""
-    return re.sub(r' \[Lecture \d+\]$',' [Lecture]',name)
+    """Combine lecture blocks of different lengths within each lecture group."""
+    return re.sub(r' \[(Lecture(?: G\d+)?) \d+\]$', r' [\1]', name)
 
 def offering_name(name):
     return re.sub(r' \[(?:Lecture|Tutorial|Lab)(?: [^\]]+)?\]$', '', name)
@@ -68,7 +68,7 @@ def prepare(config):
         name=c['name']; bs=set(c['branches']); n=c['hours']; duration=c.get('duration',1); kind=c.get('room_type','classroom'); selected=c.get('groups',{})
         teachers=c.get('faculty',[])
         if not isinstance(teachers,list) or not all(isinstance(f,str) for f in teachers): raise ValueError('Faculty must be a list of names: '+name)
-        if not name or name in by or not bs or not bs<=branches.keys() or type(n) not in (int,float) or type(duration) not in (int,float) or n<1 or duration<1 or duration*2%1 or n%duration: raise ValueError('Invalid course/session: '+name)
+        if not name or name in by or not bs or not bs<=branches.keys() or type(n) not in (int,float) or type(duration) not in (int,float) or n<.5 or duration<.5 or duration*2%1 or n%duration: raise ValueError('Invalid course/session: '+name)
         electives = c.get('elective_cohorts', [])
         if not isinstance(electives, list) or any(not isinstance(b, str) or b not in bs for b in electives):
             raise ValueError('Elective cohorts must be a list of participating cohorts: ' + name)

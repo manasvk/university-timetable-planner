@@ -5,7 +5,9 @@ Course Title, L, T, P, C, No. of students, Course type, No. of groups for
 tutorial/Practical. Faculty names come from a Faculty column, either on the same
 sheet or on another sheet that lists them by course code.
 
-Optional columns: Faculty, Tutorial faculty, Lab faculty, Lecture split, Lab rooms.
+Optional columns: Faculty, Tutorial faculty, Lab faculty, Lecture split, Lab rooms,
+Offering section, Lecture groups, Tutorial groups per programme, and Practical
+groups per programme. The older combined group columns are also supported.
 """
 import csv
 import math
@@ -29,6 +31,13 @@ ALIASES = {
     'students': ('No. of students', 'Number of students', 'Students', 'Enrolment', 'Enrollment'),
     'course_type': ('Course type', 'Offering type'),
     'groups': ('No. of groups for tutorial/Practical', 'No. of groups', 'Groups'),
+    'programme_groups': ('Groups per programme', 'Groups per program'),
+    'lecture_groups': ('Lecture groups', 'No. of lecture groups'),
+    'tutorial_groups': ('Tutorial groups per programme', 'Tutorial groups per program',
+                        'Tutorial groups', 'No. of tutorial groups'),
+    'lab_groups': ('Practical groups per programme', 'Practical groups per program',
+                   'Practical groups', 'No. of practical groups', 'Lab groups'),
+    'section': ('Offering section',),
     'faculty': ('Faculty', 'Faculty Name', 'Faculty Names', 'Instructor', 'Instructors',
                 'Course Instructor', 'Instructor in charge', 'Course Coordinator', 'Faculty / Instructor'),
     'tutorial_faculty': ('Tutorial faculty',),
@@ -130,6 +139,13 @@ def _programme(text, semester):
     return f'S{semester} {prefix}{short}', programme
 
 
+def _group_number(record, field):
+    value = _number(record.get(field, ''), ALIASES[field][0], record['row'])
+    if value != int(value):
+        raise ValueError(f'Row {record["row"]}: {ALIASES[field][0]} must be a whole number')
+    return int(value)
+
+
 def _lecture_blocks(hours, split, row):
     """Meeting lengths in hours. A split such as '2x80', '80+80' or '1.5+1.5' overrides the default."""
     if not split:
@@ -138,7 +154,7 @@ def _lecture_blocks(hours, split, row):
         whole = int(hours)
         if hours == whole:
             return [1] * whole
-        return [1] * (whole - 1) + [1.5] if whole else [1]
+        return [1] * (whole - 1) + [1.5] if whole else [.5]
     blocks = []
     for part in re.split(r'[+,]', split):
         match = re.fullmatch(r'\s*(?:(\d+)\s*[x×*]\s*)?(\d+(?:\.\d+)?)\s*(?:min(?:ute)?s?|h(?:ou)?rs?|h)?\s*', part, re.I)
@@ -147,7 +163,7 @@ def _lecture_blocks(hours, split, row):
         length = float(match[2])
         if length >= 30:  # class minutes: 50 -> 1 h, 80 -> 1.5 h, 110 -> 2 h
             length = round((length + 10) / 30) / 2
-        if length < 1 or length * 2 % 1:
+        if length < .5 or length * 2 % 1:
             raise ValueError(f'Row {row}: lecture split "{split}" has an unsupported length')
         blocks += [num(length)] * int(match[1] or 1)
     if sum(blocks) != hours:
@@ -156,10 +172,9 @@ def _lecture_blocks(hours, split, row):
 
 
 def _practical_blocks(hours):
-    """One block per week up to 4 hours; longer practicals are cut into blocks of 3 hours or less."""
+    """One block per week up to four hours; split longer practicals into balanced blocks."""
     if not hours:
         return []
-    hours = max(1, math.ceil(hours * 2) / 2)
     if hours <= 4:
         return [num(hours)]
     count = math.ceil(hours / 3)
@@ -170,6 +185,45 @@ def _practical_blocks(hours):
     if hours % 1:
         blocks[-1] = num(blocks[-1] + hours % 1)
     return blocks
+
+
+def _cut(size, i, count):
+    return (2 * i * size + count) // (2 * count)
+
+
+def _sections(offering, label, sizes, biggest):
+    """Return groups for a component as (student count, cohort roll ranges)."""
+    cohorts = offering['cohorts']
+    total = sum(cohorts.values())
+    if label == 'Lecture':
+        count = offering['lecture_groups'] or 1
+        if count > total:
+            raise ValueError(f'{offering["code"]}: Lecture groups ({count}) exceeds enrolment ({total})')
+        sections = []
+        for i in range(count):
+            start, end = _cut(total, i, count), _cut(total, i + 1, count)
+            offset, ranges = 0, {}
+            for cohort, size in cohorts.items():
+                lo, hi = max(0, start - offset), min(size, end - offset)
+                if lo < hi:
+                    ranges[cohort] = (_cut(sizes[cohort], lo, size), _cut(sizes[cohort], hi, size))
+                offset += size
+            sections.append((end - start, ranges))
+        return sections
+    field = 'tutorial_groups' if label == 'Tutorial' else 'lab_groups'
+    explicit = offering['component_groups'][field]
+    per_programme = explicit or offering['programme_groups']
+    if per_programme:
+        if per_programme.keys() != cohorts.keys():
+            raise ValueError(f'{offering["code"]}: enter {ALIASES[field][0]} for every cohort in the offering')
+        return [(_cut(cohorts[b], i + 1, count) - _cut(cohorts[b], i, count),
+                 {b: (_cut(sizes[b], i, count), _cut(sizes[b], i + 1, count))})
+                for b, count in per_programme.items() for i in range(count)]
+    count = offering['groups'] or (math.ceil(total / biggest) if biggest else 1)
+    # Preserve the existing across-programme tutorial and lab split.
+    return [(math.ceil(total / count), {b: (_cut(sizes[b], i, count), _cut(sizes[b], i + 1, count))
+                                        for b in cohorts})
+            for i in range(count)]
 
 
 def read_offerings(path):
@@ -204,6 +258,8 @@ def build_config(path, base):
         code = ''.join(record['code'].split()).upper()
         students = int(_number(record['students'], 'No. of students', row))
         ltp = tuple(_number(record[k], k, row) for k in 'LTP')
+        if any(hours * 2 % 1 for hours in ltp):
+            raise ValueError(f'Row {row}: L, T and P must be in half-hour increments')
         if not students or not any(ltp):
             skipped.append(f'{code} (row {row}: {"no students" if not students else "L, T and P are all zero"})')
             continue
@@ -213,9 +269,12 @@ def build_config(path, base):
             raise ValueError(f'Row {row}: Level / Program and Semester are required')
         cohort, programme = _programme(record['program'], semester)
         cohorts_metadata.setdefault(cohort, dict(semester=semester, programme=programme))
-        offering = offerings.setdefault((code, ltp), dict(
+        section = record.get('section', '')
+        offering = offerings.setdefault((code, ltp, section.casefold()), dict(
             code=code, title='', ltp=ltp, cohorts=Counter(), faculty=[], tutorial_faculty=[],
-            lab_faculty=[], groups=0, split='', lab_rooms=[], row=row, elective={}))
+            lab_faculty=[], groups=0, programme_groups={}, section=section, split='', lab_rooms=[],
+            lecture_groups=0, component_groups={'tutorial_groups': {}, 'lab_groups': {}},
+            row=row, elective={}))
         offering['title'] = offering['title'] or ' '.join(record.get('title', '').split())
         offering['cohorts'][cohort] += students
         course_type = _key(record.get('course_type'))
@@ -223,6 +282,16 @@ def build_config(path, base):
                                       'programmeelective', 'departmentalelective', 'professionalelective'}
         offering['elective'][cohort] = offering['elective'].get(cohort, True) and is_elective
         offering['groups'] = max(offering['groups'], int(_number(record.get('groups', ''), 'No. of groups', row)))
+        lecture_groups = _group_number(record, 'lecture_groups')
+        if lecture_groups:
+            if offering['lecture_groups'] not in (0, lecture_groups):
+                raise ValueError(f'Row {row}: use the same Lecture groups count for all rows of {code}')
+            offering['lecture_groups'] = lecture_groups
+        for field, counts in [('programme_groups', offering['programme_groups']),
+                              *offering['component_groups'].items()]:
+            count = _group_number(record, field)
+            if count and counts.setdefault(cohort, count) != count:
+                raise ValueError(f'Row {row}: conflicting {ALIASES[field][0]} counts for {code} in {cohort}')
         offering['split'] = offering['split'] or record.get('lecture_split', '')
         for field in ('faculty', 'tutorial_faculty', 'lab_faculty'):
             _merge_people(offering[field], _people(record.get(field, '')))
@@ -235,87 +304,80 @@ def build_config(path, base):
     if not offerings:
         raise ValueError('No rows with students and L-T-P hours were found')
     for offering in offerings.values():
+        programme_groups = offering['programme_groups']
+        if programme_groups and (offering['groups'] or programme_groups.keys() != offering['cohorts'].keys()):
+            raise ValueError(f'{offering["code"]}: enter Groups per programme for every cohort '
+                             'in the offering and leave the total group column blank')
         if not offering['faculty']:
             offering['faculty'] = list(listed_faculty.get(_key(offering['code']), []))
         for cohort, students in offering['cohorts'].items():
+            for field, counts in [('programme_groups', programme_groups), *offering['component_groups'].items()]:
+                if counts.get(cohort, 0) > students:
+                    raise ValueError(f'{offering["code"]} in {cohort}: {ALIASES[field][0]} exceeds enrolment ({students})')
             sizes[cohort] = max(sizes[cohort], students)
 
     def largest_room(kind, allowed=()):
         return max((n for r, n in base['rooms'].items()
                     if types.get(r, 'classroom') == kind and (not allowed or r in allowed)), default=0)
 
-    def group_count(offering, kind, allowed):
-        if offering['groups']:
-            return offering['groups']
-        biggest = largest_room(kind, allowed)
-        return math.ceil(sum(offering['cohorts'].values()) / biggest) if biggest else 1
-
-    for offering in offerings.values():
-        offering['tutorial_groups'] = group_count(offering, 'classroom', []) if offering['ltp'][1] else 0
-        offering['lab_groups'] = group_count(offering, 'lab', offering['lab_rooms']) if offering['ltp'][2] else 0
-
-    # Report every class that cannot fit a room at once, so the sheet can be fixed in one pass.
+    # Plan all sections before creating student groups so every course can share
+    # the same roll-list boundaries, even when its L, T and P counts differ.
+    edges = {cohort: {0, size} for cohort, size in sizes.items()}
     problems = []
     for offering in offerings.values():
-        total = sum(offering['cohorts'].values())
-        for label, hours, count, kind, allowed in (
-                ('lecture', offering['ltp'][0], 1, 'classroom', ()),
-                ('tutorial', offering['ltp'][1], offering['tutorial_groups'], 'classroom', ()),
-                ('lab', offering['ltp'][2], offering['lab_groups'], 'lab', offering['lab_rooms'])):
-            if not hours:
+        lecture, tutorial, practical = offering['ltp']
+        row = offering['row']
+        code = offering['code']
+        offering['components'] = []
+        for label, blocks, room_type, allowed, faculty in (
+                ('Lecture', _lecture_blocks(lecture, offering['split'], row), 'classroom', [], offering['faculty']),
+                ('Tutorial', _lecture_blocks(tutorial, '', row), 'classroom', [],
+                 offering['tutorial_faculty'] or offering['faculty']),
+                ('Lab', _practical_blocks(practical), 'lab', offering['lab_rooms'],
+                 offering['lab_faculty'] or offering['faculty'])):
+            if not blocks:
                 continue
-            biggest, size = largest_room(kind, allowed), math.ceil(total / count)
+            biggest = largest_room(room_type, allowed)
             if not biggest:
-                problems.append(f'{offering["code"]} needs a {kind} room for its {label}, and none is configured')
-            elif size > biggest and label == 'lecture':
-                problems.append(f'{offering["code"]} lecture has {total} students; the largest room holds {biggest}')
-            elif size > biggest:
-                problems.append(f'{offering["code"]} {label}: {count} group(s) of {size} students, but the largest '
-                                f'room holds {biggest}. Set "No. of groups" to at least {math.ceil(total / biggest)} '
-                                '(the total for the course across all programmes)')
+                problems.append(f'{code} needs a {room_type} room for its {label.lower()}, and none is configured')
+                continue
+            sections = _sections(offering, label, sizes, biggest)
+            largest_group = max(students for students, _ in sections)
+            if largest_group > biggest:
+                column = {'Lecture': 'Lecture groups', 'Tutorial': 'Tutorial groups per programme',
+                          'Lab': 'Practical groups per programme'}[label]
+                if label != 'Lecture' and not (offering['programme_groups'] or any(offering['component_groups'].values())):
+                    capacity_groups = math.ceil(sum(offering['cohorts'].values()) / biggest)
+                    column = f'No. of groups to at least {capacity_groups}'
+                problems.append(f'{code} {label.lower()}: {len(sections)} group(s), up to {largest_group} students each, '
+                                f'but the largest room holds {biggest}. Increase {column}.')
+                continue
+            for _, ranges in sections:
+                for cohort, (lo, hi) in ranges.items():
+                    edges[cohort].update((lo, hi))
+            offering['components'].append((label, blocks, room_type, allowed, faculty, sections))
     if problems:
         raise ValueError('\n'.join(problems))
 
-    # Tutorial and lab groups are consecutive slices of each cohort's roll list, so a student
-    # is in one group per course. Cutting a cohort at every boundary in use gives the smallest
-    # sets of students that always move together.
-    def cut(size, i, k):
-        return (2 * i * size + k) // (2 * k)
-
     groups, slices = {}, {}
-    for cohort, size in sizes.items():
-        counts = {o[k] for o in offerings.values() if cohort in o['cohorts']
-                  for k in ('tutorial_groups', 'lab_groups') if o[k] > 1}
-        edges = sorted({0, size} | {cut(size, i, k) for k in counts for i in range(1, k)})
-        if len(edges) > 2:
-            plain = len(counts) == 1 and len(edges) - 1 == max(counts)
-            slices[cohort] = {(f'G{i + 1}' if plain else f'roll {a + 1}-{b}'): (a, b)
-                              for i, (a, b) in enumerate(zip(edges, edges[1:]))}
-            groups[cohort] = {name: b - a for name, (a, b) in slices[cohort].items()}
-
-    def audience(cohorts, i, count):
-        """Cohorts and groups attending group i of `count`."""
-        attending, selected = [], {}
-        for cohort in cohorts:
-            if cohort not in slices:
-                attending.append(cohort)
-                continue
-            lo, hi = cut(sizes[cohort], i, count), cut(sizes[cohort], i + 1, count)
-            names = [n for n, (a, b) in slices[cohort].items() if lo <= a and b <= hi]
-            if names:
-                attending.append(cohort)
-                if len(names) < len(slices[cohort]):
-                    selected[cohort] = names
-        return (attending, selected) if attending else (list(cohorts), {})
+    for cohort, boundaries in edges.items():
+        boundaries = sorted(boundaries)
+        count = len(boundaries) - 1
+        if count == 1:
+            continue
+        plain = boundaries == [_cut(sizes[cohort], i, count) for i in range(count + 1)]
+        slices[cohort] = {(f'G{i + 1}' if plain else f'roll {a + 1}-{b}'): (a, b)
+                          for i, (a, b) in enumerate(zip(boundaries, boundaries[1:]))}
+        groups[cohort] = {name: b - a for name, (a, b) in slices[cohort].items()}
 
     courses = []
-    repeated = Counter(code for code, _ in offerings)
+    repeated = Counter(o['code'] for o in offerings.values())
     for offering in offerings.values():
         code, cohorts = offering['code'], list(offering['cohorts'])
-        total = sum(offering['cohorts'].values())
         base_name = f'{code} {offering["title"]}'.strip()
-        if repeated[code] > 1:  # same code with different L-T-P is a separate course
-            base_name += f' ({", ".join(cohorts)})'
+        if repeated[code] > 1:
+            description = ', '.join(filter(None, [', '.join(cohorts), offering['section']]))
+            base_name += f' ({description})'
 
         def add(label, blocks, faculty, students, branches=None, **extra):
             attending = branches or cohorts
@@ -329,22 +391,33 @@ def build_config(path, base):
                                     hours=num(length * blocks.count(length)), duration=length,
                                     students=students, faculty=list(faculty), **extra))
 
-        add('Lecture', _lecture_blocks(offering['ltp'][0], offering['split'], offering['row']),
-            offering['faculty'], total, room_type='classroom')
-        for kind, label, blocks, count, room_type in (
-                ('tutorial', 'Tutorial', _lecture_blocks(offering['ltp'][1], '', offering['row']),
-                 offering['tutorial_groups'], 'classroom'),
-                ('lab', 'Lab', _practical_blocks(offering['ltp'][2]), offering['lab_groups'], 'lab')):
-            for i in range(count):
+        for label, blocks, room_type, allowed, faculty, sections in offering['components']:
+            field = 'tutorial_groups' if label == 'Tutorial' else 'lab_groups'
+            per_programme = label != 'Lecture' and (offering['component_groups'][field] or offering['programme_groups'])
+            section_numbers = Counter()
+            for i, (students, ranges) in enumerate(sections, 1):
+                attending, selected = [], {}
+                for cohort, (lo, hi) in ranges.items():
+                    if lo == hi:
+                        continue
+                    attending.append(cohort)
+                    if (lo, hi) != (0, sizes[cohort]):
+                        selected[cohort] = [name for name, (a, b) in slices[cohort].items() if lo <= a and b <= hi]
+                if not attending:
+                    raise ValueError(f'{code} {label.lower()}: group {i} is empty; reduce No. of groups')
+                name = label
+                if per_programme:
+                    cohort = attending[0]
+                    section_numbers[cohort] += 1
+                    name = f'{label} {cohort} G{section_numbers[cohort]}'
+                elif len(sections) > 1:
+                    name = f'{label} G{i}'
                 extra = dict(room_type=room_type)
-                if count > 1:
-                    extra['branches'], selected = audience(cohorts, i, count)
-                    if selected:
-                        extra['groups'] = selected
-                if kind == 'lab' and offering['lab_rooms']:
-                    extra['allowed_rooms'] = offering['lab_rooms']
-                add(f'{label} G{i + 1}' if count > 1 else label, blocks,
-                    offering[f'{kind}_faculty'] or offering['faculty'], math.ceil(total / count), **extra)
+                if selected or per_programme:
+                    extra['groups'] = selected
+                if allowed:
+                    extra['allowed_rooms'] = allowed
+                add(name, blocks, faculty, students, attending, **extra)
 
     if skipped:
         notes.append('Skipped: ' + '; '.join(skipped))
