@@ -11,7 +11,7 @@ from scheduler import prepare, solve, validate, quality, DAYS, HOURS, num, span,
 from editing import ScheduleEditor
 from offerings import build_config
 from exports import export_all, clock
-from calendar_schedule import check_one_offs, date_for_day, monday, week_schedule
+from calendar_schedule import check_one_offs, date_for_day, identify_meetings, monday, week_schedule
 
 BACKGROUND = '#edf2f4'
 SURFACE = '#ffffff'
@@ -187,6 +187,7 @@ class MoveDialog(tk.Toplevel):
         super().__init__(app)
         self.app = app
         self.editor = app.editor
+        self.week = app.active_week
         self.index = index
         self.target = target
         self.target_date = ''
@@ -232,7 +233,7 @@ class MoveDialog(tk.Toplevel):
         self.hour = tk.StringVar(value=clock(destination[1]))
         self.room = tk.StringVar(value=destination[2])
         for col, (label, variable, values) in enumerate((
-                ('Day', self.day, config.get('days', DAYS)),
+                ('Day', self.day, list(config['calendar_days']) if self.week else config.get('days', DAYS)),
                 ('Date (YYYY-MM-DD, optional)', self.date, None),
                 ('Start time', self.hour, [clock(hour) for hour in display_hours(config)]))):
             fields.columnconfigure(col, weight=1)
@@ -240,7 +241,8 @@ class MoveDialog(tk.Toplevel):
             widget = (ttk.Entry(fields, textvariable=variable, width=14) if values is None else
                       ttk.Combobox(fields, textvariable=variable, values=values, state='readonly', width=10))
             widget.grid(row=1, column=col, sticky='ew', padx=4)
-        ttk.Label(fields, text='Dates select a weekday in the weekly timetable.', style='Muted.TLabel').grid(
+        scope = f'Moves apply only to the week of {self.week.isoformat()}.' if self.week else 'Moves apply to every week.'
+        ttk.Label(fields, text=scope, style='Muted.TLabel').grid(
             row=2, column=0, columnspan=3, sticky='w', padx=4, pady=(4, 0))
         body = ttk.Frame(self.panel)
         body.pack(fill='both', expand=True, pady=10)
@@ -298,10 +300,15 @@ class MoveDialog(tk.Toplevel):
                     self.date_error = 'Enter the date as YYYY-MM-DD.'
                 else:
                     weekday = (*DAYS, 'Saturday', 'Sunday')[parsed.weekday()]
-                    matching = next((day for day in self.editor.config.get('days', DAYS)
-                                     if day.casefold() in (weekday.casefold(), weekday[:3].casefold())), None)
+                    if self.week:
+                        matching = next((day for day, stamp in self.editor.config['calendar_days'].items()
+                                         if stamp == value), None)
+                    else:
+                        matching = next((day for day in self.editor.config.get('days', DAYS)
+                                         if day.casefold() in (weekday.casefold(), weekday[:3].casefold())), None)
                     if matching is None:
-                        self.date_error = f'{weekday} is outside the configured timetable days.'
+                        self.date_error = ('Choose a teaching date inside the selected week.' if self.week else
+                                           f'{weekday} is outside the configured timetable days.')
                     elif matching != self.day.get():
                         self.syncing_date = True
                         self.day.set(matching)
@@ -347,6 +354,9 @@ class MoveDialog(tk.Toplevel):
             self.show_rooms({})
             return [self.date_error]
         day, hour, room = self.selected_position()
+        if self.week and day not in editor.config['calendar_days']:
+            self.show_rooms({})
+            return ['Choose a day inside the selected week.']
         name = self.editor.schedule[index]['course']
         conflicts, rooms = editor.availability(name, day, hour, ignore, detailed=True)
         self.show_rooms({name: reasons or (['Class placement blocked'] if conflicts else [])
@@ -378,7 +388,8 @@ class MoveDialog(tk.Toplevel):
             direct.state(['disabled' if reasons or (day, hour, room) == self.origin else '!disabled'])
             swap.state(['!disabled' if candidates else 'disabled'])
             course = self.editor.courses[self.editor.schedule[self.index]['course']]
-            can_relocate = blockers and (day, hour) in course['starts'] and room in course['rooms']
+            can_relocate = (blockers and (day, hour) in course['starts'] and room in course['rooms']
+                            and (not self.week or day in self.editor.config['calendar_days']))
             relocate.state(['!disabled' if can_relocate else 'disabled'])
 
         def swap_positions():
@@ -447,6 +458,8 @@ class MoveDialog(tk.Toplevel):
     def suggested_position(self, draft, name):
         day, hour, preferred = self.origin
         for d, h in dict.fromkeys([(day, hour), *draft.courses[name]['starts']]):
+            if self.week and d not in draft.config['calendar_days']:
+                continue
             conflicts, rooms = draft.availability(name, d, h)
             if not conflicts:
                 available = [room for room, reasons in rooms.items() if not reasons]
@@ -456,13 +469,17 @@ class MoveDialog(tk.Toplevel):
 
     def commit(self, moves):
         try:
-            self.app.edit_recurring(self.editor.rearrange, moves)
+            if self.week:
+                self.app.edit_week_meetings(moves)
+            else:
+                self.app.edit_recurring(self.editor.rearrange, moves)
+                self.app.show_week()
         except ValueError as error:
             self.feedback([str(error)])
             return
         self.destroy()
-        self.app.refresh_edit()
-        self.app.status.set('Class moved.' if len(moves) == 1 else f'{len(moves)} classes moved together.')
+        description = 'Class moved' if len(moves) == 1 else f'{len(moves)} classes moved together'
+        self.app.status.set(description + (' for this week only.' if self.week else ' for all weeks.'))
 
 
 class App(tk.Tk):
@@ -476,6 +493,7 @@ class App(tk.Tk):
         self.recurring = None
         self.semester = (None, None)
         self.one_offs = []
+        self.week_changes = {}
         self.cleared_weeks = set()
         self.week_history = {}
         self.active_week = None
@@ -575,7 +593,7 @@ class App(tk.Tk):
         self.choose.bind('<<ComboboxSelected>>', lambda event: self.render())
         self.menu_button(top, 'Export', [('Current view as CSV…', self.export),
                                          ('Excel workbooks and faculty CSVs…', self.export_everything)]).pack(side='right')
-        self.week_choice = tk.StringVar(value='Set semester weeks')
+        self.week_choice = tk.StringVar(value='Choose a week')
         self.week_picker = ttk.Combobox(top, textvariable=self.week_choice, values=list(self.week_labels),
                                         state='disabled', width=23)
         self.week_picker.pack(side='left', padx=(0, 6))
@@ -583,6 +601,10 @@ class App(tk.Tk):
         ttk.Button(top, text='Semester weeks…', command=self.set_semester).pack(side='left')
         editbar = ttk.Frame(self.output)
         editbar.pack(fill='x', pady=(0, 8))
+        self.edit_scope = tk.StringVar(value='week')
+        for label, scope in [('All weeks', 'all'), ('Selected week', 'week')]:
+            ttk.Radiobutton(editbar, text=label, value=scope, variable=self.edit_scope,
+                            command=self.select_edit_scope).pack(side='left', padx=(0, 10))
         for label, command in [('Place a class', self.manual), ('New course', lambda: self.manual(new_course=True)),
                                ('Undo', self.undo)]:
             button = ttk.Button(editbar, text=label, command=command)
@@ -867,7 +889,7 @@ class App(tk.Tk):
         def save(start, end):
             if self.recurring:
                 check_one_offs(self.recurring.config, self.recurring.schedule, self.one_offs, (start, end),
-                               cleared_weeks=self.cleared_weeks)
+                               cleared_weeks=self.cleared_weeks, week_changes=self.week_changes)
             self.semester = (start, end)
             self.update_weeks()
             if after_save is not None:
@@ -885,22 +907,30 @@ class App(tk.Tk):
             for number in range(1, (monday(end) - week).days // 7 + 2):
                 self.week_labels[f'Week {number} · {week.isoformat()}'] = week
                 week += dt.timedelta(days=7)
-        self.week_picker.configure(values=list(self.week_labels), state='readonly' if self.week_labels else 'disabled')
-        initial = next(iter(self.week_labels), 'Set semester weeks')
-        self.week_choice.set(next((label for label, stamp in self.week_labels.items()
-                                   if stamp == self.active_week), initial))
+        self.week_picker.configure(values=list(self.week_labels))
+        if self.week_choice.get() not in self.week_labels:
+            self.week_choice.set(next(iter(self.week_labels), 'Choose a week'))
+        self.select_week()
+
+    def select_edit_scope(self):
+        if self.edit_scope.get() == 'week' and not self.week_labels:
+            self.edit_scope.set('all')
+            self.status.set('Set semester weeks before editing a selected week.')
+            return
         self.select_week()
 
     def select_week(self):
         previous = self.active_week
-        self.active_week = self.week_labels.get(self.week_choice.get())
+        dated = self.edit_scope.get() == 'week' and bool(self.week_labels)
+        self.week_picker.configure(state='readonly' if dated else 'disabled')
+        self.active_week = self.week_labels.get(self.week_choice.get()) if dated else None
         if self.recurring:
             try:
                 self.show_week()
             except ValueError as error:
                 self.active_week = previous if previous in self.week_labels.values() else None
                 self.week_choice.set(next((label for label, week in self.week_labels.items()
-                                           if week == self.active_week), 'Choose a week'))
+                                           if week == self.active_week), self.week_choice.get()))
                 self.show_week()
                 messagebox.showerror('Cannot display week', str(error))
         self.new_course_button.configure(text='Add one-off class' if self.active_week else 'New course')
@@ -908,14 +938,15 @@ class App(tk.Tk):
     def edit_recurring_view(self):
         if not self.recurring or self.busy:
             return
-        self.week_choice.set('Choose a week' if self.week_labels else 'Set semester weeks')
+        self.edit_scope.set('all')
         self.select_week()
         self.status.set('Editing recurring classes. Changes apply to every week.')
 
     def show_week(self):
         recurring = self.recurring
         self.editor = (ScheduleEditor(*week_schedule(recurring.config, recurring.schedule, self.active_week,
-                                                    self.one_offs, self.semester, cleared_weeks=self.cleared_weeks))
+                                                    self.one_offs, self.semester, cleared_weeks=self.cleared_weeks,
+                                                    week_changes=self.week_changes))
                        if self.active_week else recurring)
         self.result = {'schedule': self.editor.schedule}
         self.refresh_edit()
@@ -924,12 +955,13 @@ class App(tk.Tk):
         action(*args)
         try:
             if self.recurring:
+                self.recurring.schedule = identify_meetings(self.recurring.schedule)
                 check_one_offs(self.recurring.config, self.recurring.schedule, self.one_offs, self.semester,
-                               cleared_weeks=self.cleared_weeks)
+                               cleared_weeks=self.cleared_weeks, week_changes=self.week_changes)
         except ValueError:
             self.recurring.undo()
-            self.generated_config = self.recurring.config
-            self.result['schedule'] = self.recurring.schedule
+            self.generated_config = self.editor.config
+            self.result['schedule'] = self.editor.schedule
             raise
 
     def split_week_events(self):
@@ -939,14 +971,23 @@ class App(tk.Tk):
             (selected if same_week else other).append(event)
         return selected, other
 
-    def change_week(self, events, cleared_weeks):
+    def change_week(self, events, cleared_weeks, edits=None):
+        stamp = self.active_week.isoformat()
+        changes = self.week_changes.copy()
+        original_edits = changes.get(stamp, {})
+        if edits is not None:
+            if edits:
+                changes[stamp] = edits
+            else:
+                changes.pop(stamp, None)
         check_one_offs(self.recurring.config, self.recurring.schedule, events, self.semester,
-                       cleared_weeks=cleared_weeks)
+                       cleared_weeks=cleared_weeks, week_changes=changes)
         before, _ = self.split_week_events()
         was_cleared = self.active_week in self.cleared_weeks
-        self.week_history.setdefault(self.active_week, []).append((before, was_cleared))
+        self.week_history.setdefault(self.active_week, []).append((before, was_cleared, original_edits))
         self.one_offs = events
         self.cleared_weeks = cleared_weeks
+        self.week_changes = changes
         self.show_week()
 
     def clear_week(self):
@@ -961,22 +1002,33 @@ class App(tk.Tk):
             return
         if messagebox.askyesno('Clear selected week', f'Clear all classes in {self.week_choice.get()}? '
                                'You can use Undo to restore this week.', parent=self):
-            self.change_week(other, self.cleared_weeks | {self.active_week})
+            self.change_week(other, self.cleared_weeks | {self.active_week}, {})
             self.status.set(f'{self.week_choice.get()} cleared.')
 
-    def update_one_off(self, original=None, course=None, day=None, hour=None, room=None):
-        events = list(self.one_offs)
-        if original is not None:
-            events = [event for event in events if (event['date'], event['course']['name']) !=
-                      (original['date'], original['course'])]
-        if course is not None:
-            stamp = date_for_day(self.active_week, day).isoformat()
-            events.append(dict(date=stamp, course=course, hour=hour, room=room))
-        self.change_week(events, self.cleared_weeks)
+    def add_one_off(self, course, day, hour, room):
+        stamp = date_for_day(self.active_week, day).isoformat()
+        event = dict(date=stamp, course=course, hour=hour, room=room)
+        self.change_week([*self.one_offs, event], self.cleared_weeks)
 
-    def one_off_course(self, assignment):
-        return next(event['course'] for event in self.one_offs
-                    if (event['date'], event['course']['name']) == (assignment['date'], assignment['course']))
+    def edit_week_meetings(self, moves):
+        """Apply moves or cancellations to the selected week in one undo step."""
+        edits = self.week_changes.get(self.active_week.isoformat(), {}).copy()
+        events = list(self.one_offs)
+        changed_one_offs = []
+        for index, destination in moves.items():
+            assignment = self.editor.schedule[index]
+            if assignment.get('one_off'):
+                event = next(event for event in self.one_offs if
+                             (event['date'], event['course']['name']) == (assignment['date'], assignment['course']))
+                events.remove(event)
+                if destination is not None:
+                    day, hour, room = destination
+                    changed_one_offs.append(dict(event, date=date_for_day(self.active_week, day).isoformat(),
+                                                 hour=hour, room=room))
+            else:
+                change = dict(zip(('day', 'hour', 'room'), destination)) if destination is not None else None
+                edits[assignment['meeting_id']] = change
+        self.change_week(events + changed_one_offs, self.cleared_weeks, edits)
     def update_choices(self):
         if not self.generated_config: return
         c=self.generated_config; mode=self.mode.get()
@@ -1032,13 +1084,12 @@ class App(tk.Tk):
             for i, a in enumerate(self.editor.schedule)
             for day, hour in span(a['day'], a['hour'], info[a['course']]['duration'])
         }
-        self.summary.set(f'{self.choice.get()}  ·  {total} hours in view  ·  {num(sum(self.editor.remaining().values()))} unplaced hours')
+        self.summary.set(f'All weeks · {self.choice.get()} · {total} hours in view · '
+                         f'{num(sum(self.editor.remaining().values()))} unplaced hours')
         if self.active_week:
             one_off_count = sum(a.get('one_off', False) for a in self.editor.schedule if self.shown(info, a))
             cleared = ' · Recurring classes cleared' if self.active_week in self.cleared_weeks else ''
-            self.summary.set(f'{self.week_choice.get()} · {self.choice.get()} · {one_off_count} one-off classes in view{cleared}')
-        else:
-            self.summary.set(f'Recurring classes · {self.summary.get()}')
+            self.summary.set(f'{self.week_choice.get()} only · {self.choice.get()} · {one_off_count} one-off classes in view{cleared}')
         for j,d in enumerate(['Time']+days):
             x=0 if j==0 else left+(j-1)*w; width=left if j==0 else w
             cv.create_rectangle(x, 0, x+width, 38, fill='#e0eaed', outline=LINE)
@@ -1097,9 +1148,6 @@ class App(tk.Tk):
         if slot is None:
             return
         index = self.card_at(event.x, event.y)
-        if index is not None and self.active_week and not self.editor.schedule[index].get('one_off'):
-            self.status.set('Use Timetable file → Edit recurring classes to move a class in every week.')
-            return
         self.canvas.focus_set()
         self.drag = dict(slot=slot, index=index, x=event.x, y=event.y, moved=False, target=None)
 
@@ -1175,6 +1223,8 @@ class App(tk.Tk):
                     hint = reasons[0]
                 elif exchange is not None and exchange != drag['index']:
                     hint = 'Release for room and swap options.'
+                elif self.active_week:
+                    hint = 'Release to move this class for the selected week.'
                 else:
                     hint = f'Release to move in {assignment["room"]}.'
                 self.status.set(f'{day} {clock(hour)} · {hint}')
@@ -1207,12 +1257,19 @@ class App(tk.Tk):
                 if day not in self.generated_config['calendar_days']:
                     self.status.set('Choose a day inside the semester.')
                     return
+                exchange = self.card_at(event.x, event.y)
+                if exchange is not None and exchange != index:
+                    MoveDialog(self, index, (day, hour, assignment['room']), exchange=exchange)
+                    return
                 if target == (assignment['day'], assignment['hour']):
                     return
                 try:
-                    self.update_one_off(assignment, self.one_off_course(assignment), day, hour, assignment['room'])
-                except ValueError:
-                    self.manual(index=index, destination=target)
+                    self.edit_week_meetings({index: (day, hour, assignment['room'])})
+                except ValueError as error:
+                    self.status.set('Class stayed in place. ' + str(error))
+                    MoveDialog(self, index, (day, hour, assignment['room']))
+                else:
+                    self.status.set(f'Class moved to {day} at {clock(hour)} for this week only.')
                 return
             exchange = self.card_at(event.x, event.y)
             if exchange is not None and exchange != index:
@@ -1231,6 +1288,7 @@ class App(tk.Tk):
             self.status.set(f'Moved {assignment["course"]} to {day} at {clock(hour)} in {assignment["room"]}.')
         elif index is not None:
             self.status.set('Class stayed in place. Drop onto a timetable cell to move it.')
+
     def refresh_edit(self):
         self.generated_config = self.editor.config
         self.result['schedule']=self.editor.schedule
@@ -1241,10 +1299,15 @@ class App(tk.Tk):
         self.status.set(f'{num(sum(remaining.values()))} hours still to place; no conflicting placements.')
         self.update_choices()
     def install_editor(self,config,schedule):
+        previous = {(a['course'], a['day'], a['hour']): a.get('meeting_id')
+                    for a in self.recurring.schedule} if self.recurring else {}
+        schedule = identify_meetings([dict(a, meeting_id=previous.get((a['course'], a['day'], a['hour'])))
+                                      for a in schedule])
         editor = ScheduleEditor(config, schedule)
-        check_one_offs(config, schedule, self.one_offs, self.semester, cleared_weeks=self.cleared_weeks)
+        check_one_offs(config, schedule, self.one_offs, self.semester,
+                       cleared_weeks=self.cleared_weeks, week_changes=self.week_changes)
         self.recurring = editor
-        self.active_week = None
+        self.week_history.clear()
         self.update_weeks()
         self.tabs.select(self.output)
     def blank(self):
@@ -1253,6 +1316,7 @@ class App(tk.Tk):
         try:
             config = self.config()
             self.one_offs = []
+            self.week_changes = {}
             self.cleared_weeks.clear()
             self.week_history.clear()
             self.install_editor(config, [])
@@ -1263,25 +1327,33 @@ class App(tk.Tk):
         if self.active_week:
             history = self.week_history.get(self.active_week)
             if history:
-                before, was_cleared = history[-1]
+                before, was_cleared, before_edits = history[-1]
                 _, other = self.split_week_events()
                 events = other + before
                 cleared_weeks = (self.cleared_weeks | {self.active_week} if was_cleared else
                                  self.cleared_weeks - {self.active_week})
+                changes = self.week_changes.copy()
+                stamp = self.active_week.isoformat()
+                if before_edits:
+                    changes[stamp] = before_edits
+                else:
+                    changes.pop(stamp, None)
                 try:
                     check_one_offs(self.recurring.config, self.recurring.schedule, events, self.semester,
-                                   cleared_weeks=cleared_weeks)
+                                   cleared_weeks=cleared_weeks, week_changes=changes)
                 except ValueError as error:
                     messagebox.showerror('Cannot undo one-off change', str(error))
                     return
                 self.one_offs = events
                 self.cleared_weeks = cleared_weeks
+                self.week_changes = changes
                 history.pop()
                 self.show_week()
         elif self.recurring.history:
             config, schedule = self.recurring.history[-1]
             try:
-                check_one_offs(config, schedule, self.one_offs, self.semester, cleared_weeks=self.cleared_weeks)
+                check_one_offs(config, schedule, self.one_offs, self.semester,
+                               cleared_weeks=self.cleared_weeks, week_changes=self.week_changes)
             except ValueError as error:
                 messagebox.showerror('Cannot undo recurring edit', str(error))
                 return
@@ -1292,6 +1364,8 @@ class App(tk.Tk):
         p=filedialog.asksaveasfilename(defaultextension='.json',filetypes=[('JSON','*.json')]);
         if p:
             data = dict(config=self.recurring.config, schedule=self.recurring.schedule, one_offs=self.one_offs)
+            if self.week_changes:
+                data['week_changes'] = self.week_changes
             if self.cleared_weeks:
                 data['cleared_weeks'] = [week.isoformat() for week in sorted(self.cleared_weeks)]
             if self.semester[0]:
@@ -1304,18 +1378,22 @@ class App(tk.Tk):
         if p:
             try:
                 data = json.loads(Path(p).read_text())
-                config, schedule = data['config'], data['schedule']
+                config, schedule = data['config'], identify_meetings(data['schedule'])
                 semester = tuple(map(dt.date.fromisoformat, data['semester'])) if 'semester' in data else (None, None)
                 events = data.get('one_offs', [])
+                changes = data.get('week_changes', {})
                 cleared_weeks = {monday(dt.date.fromisoformat(week)) for week in data.get('cleared_weeks', [])}
                 self.check_date_range(*semester)
                 recurring = ScheduleEditor(config, schedule)
-                check_one_offs(config, schedule, events, semester, cleared_weeks=cleared_weeks)
+                check_one_offs(config, schedule, events, semester, cleared_weeks=cleared_weeks, week_changes=changes)
                 self.load_config(config)
                 self.recurring, self.semester, self.one_offs = recurring, semester, events
+                self.week_changes = changes
                 self.cleared_weeks = cleared_weeks
                 self.week_history.clear()
                 self.active_week = None
+                self.edit_scope.set('week')
+                self.week_choice.set('Choose a week')
                 self.update_weeks()
                 self.tabs.select(self.output)
             except Exception as e: messagebox.showerror('Cannot open timetable',str(e))
@@ -1523,7 +1601,10 @@ class App(tk.Tk):
             day, hour = day_var.get(), parse_clock(hour_var.get())
             try:
                 if dated:
-                    self.update_one_off(original, draft if new_course else self.one_off_course(original), day, hour, room)
+                    if new_course:
+                        self.add_one_off(draft, day, hour, room)
+                    else:
+                        self.edit_week_meetings({index: (day, hour, room)})
                 elif new_course:
                     self.edit_recurring(ed.add_course, draft, day, hour, room)
                 else:
@@ -1532,18 +1613,16 @@ class App(tk.Tk):
                 messagebox.showerror('Placement blocked', str(error), parent=win)
                 return
             if self.editor is None:
-                self.recurring = self.editor = ed
-                self.generated_config = ed.config
-                self.result = {'schedule': ed.schedule}
-                self.update_choices()
+                self.install_editor(ed.config, ed.schedule)
             if not dated:
                 self.refresh_edit()
             win.destroy()
 
         def remove():
-            if messagebox.askyesno('Delete lecture', 'Remove this lecture from all participating branches?', parent=win):
+            scope = 'this week only' if dated else 'all weeks'
+            if messagebox.askyesno('Delete lecture', f'Remove this lecture for {scope}?', parent=win):
                 if dated:
-                    self.update_one_off(original)
+                    self.edit_week_meetings({index: None})
                 else:
                     self.edit_recurring(ed.remove, index)
                     self.refresh_edit()
@@ -1569,7 +1648,7 @@ class App(tk.Tk):
             ttk.Button(bar, text='Add one-off class' if dated else 'New course', command=open_new_course).pack(side='left')
         if original:
             ttk.Button(bar, text='Delete lecture', command=remove).pack(side='left', padx=5)
-        if original and not dated:
+        if original:
             move_options = ttk.Button(bar, text='Move options…', command=resolve_move)
             move_options.pack(side='left')
         tree.bind('<<TreeviewSelect>>', show_room)
@@ -1605,7 +1684,8 @@ class App(tk.Tk):
                 return False
             snapshot = (self.generated_config, self.editor.schedule) if self.active_week else None
             target = export_all(self.recurring.config, self.recurring.schedule, folder, start, end,
-                                one_offs=self.one_offs, cleared_weeks=self.cleared_weeks, week_view=snapshot)
+                                one_offs=self.one_offs, cleared_weeks=self.cleared_weeks,
+                                week_changes=self.week_changes, week_view=snapshot)
             self.status.set(f'Exported to {target}')
             return True
 

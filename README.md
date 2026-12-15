@@ -63,7 +63,7 @@ Drag a class to move it to another day and time in its current room. Dragging an
 
 In **Move class**, choose a day and start time to see all rooms at once, with available rooms listed first. An optional date in `YYYY-MM-DD` format selects the matching weekday in the recurring timetable.
 
-When you first generate a timetable, enter the start and end week dates. The timetable opens on Week 1, and the dropdown lists every dated week in the range. Choose a week and use **Add one-off class** or click an empty cell to add a class for that date only. A one-off can be moved or deleted in its dated week. Use **Timetable file → Edit recurring classes** for changes that apply to every week. **Semester weeks** changes the range, and **Save timetable** stores it with the schedule and one-offs.
+When you first generate a timetable, enter the start and end week dates. Switch between **All weeks** to edit the recurring timetable and **Selected week** to pick a dated week and edit it in isolation. In either view, click or drag a class to move it. In **Selected week**, you can also cancel an occurrence or use **Add one-off class**. Undo applies to the current view. The app checks that recurring changes work alongside week-specific edits. **Save timetable** stores both views' changes, and dated exports include them.
 
 Use **Timetable file → Clear selected week** to empty just that week, including its one-offs. You can add new one-offs to the empty week or use **Undo** to restore it. Saved timetables and dated exports respect cleared weeks.
 

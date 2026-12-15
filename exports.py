@@ -4,7 +4,7 @@ import datetime as dt
 import re
 from pathlib import Path
 
-from calendar_schedule import WEEKDAYS, monday
+from calendar_schedule import WEEKDAYS, monday, week_schedule
 from scheduler import DAYS, clock, display_hours, faculty_key, faculty_names, num, slots_for, teaching_time
 
 UNASSIGNED = '(not assigned)'
@@ -122,27 +122,26 @@ def _check_dates(start_date, end_date):
         raise ValueError('The end date must be within a year after the start date')
 
 
-def room_workbook(config, schedule, path, start_date=None, end_date=None, *, one_offs=(), cleared_weeks=()):
+def room_workbook(config, schedule, path, start_date=None, end_date=None, *, one_offs=(), cleared_weeks=(),
+                  week_changes=None):
     """Staff view laid out like the schedule of classes: a sheet per room, half-hour columns.
 
     With start and end dates there is a row per calendar date; without them, one typical week.
     """
     new_book, put, widths, title, header = _styles()
     _check_dates(start_date, end_date)
-    meetings = sessions(config, schedule)
     days = config.get('days', DAYS)
-    # Configured days may be written as 'Mon' or 'Monday'.
-    configured = {d[:3].lower(): d for d in days}
     if start_date:
-        for event in one_offs:
-            stamp = dt.date.fromisoformat(event['date'])
-            if start_date <= stamp <= end_date:
-                day = configured[WEEKDAYS[stamp.weekday()][:3].lower()]
-                course = event['course']
-                extra_config = dict(config, courses=[course])
-                extra = dict(course=course['name'], day=day, hour=event['hour'], room=event['room'],
-                             date=event['date'], one_off=True)
-                meetings.extend(sessions(extra_config, [extra]))
+        meetings = []
+        week_start = monday(start_date)
+        first_date, last_date = start_date.isoformat(), end_date.isoformat()
+        while week_start <= end_date:
+            weekly_config, placements = week_schedule(config, schedule, week_start, one_offs,
+                                                       cleared_weeks=cleared_weeks, week_changes=week_changes)
+            meetings.extend(sessions(weekly_config, [a for a in placements if first_date <= a['date'] <= last_date]))
+            week_start += dt.timedelta(days=7)
+    else:
+        meetings = sessions(config, schedule)
     first = min([8.0] + [s['start'] for s in meetings])
     last = max([20.5] + [s['start'] + s['duration'] for s in meetings])
     columns = [first + i / 2 for i in range(int(round((last - first) * 2)))]
@@ -167,10 +166,8 @@ def room_workbook(config, schedule, path, start_date=None, end_date=None, *, one
             if date:
                 cell.number_format = 'dd mmm yyyy'
             put(sheet, r, 2, day, fill=band)
-            cleared = date is not None and monday(date) in cleared_weeks
-            stamp = date.isoformat() if date else None
-            today = [s for s in in_room if s['day'] == configured.get(day[:3].lower())
-                     and (s['date'] == stamp if s['date'] else not cleared)]
+            today = ([s for s in in_room if s['date'] == date.isoformat()] if date else
+                     [s for s in in_room if s['day'] == day])
             lines = 0
             for c, t in enumerate(columns, 3):
                 here = [s for s in today
@@ -300,7 +297,7 @@ def faculty_csvs(config, schedule, folder):
 
 
 def export_all(config, schedule, folder, start_date=None, end_date=None, *, one_offs=(),
-               cleared_weeks=(), week_view=None):
+               cleared_weeks=(), week_changes=None, week_view=None):
     """Write every output into a new time-stamped folder inside `folder` and return it."""
     _styles(), _check_dates(start_date, end_date)  # fail before creating anything
     stamp = dt.datetime.now().strftime('%Y%m%d_%H%M%S')
@@ -309,7 +306,7 @@ def export_all(config, schedule, folder, start_date=None, end_date=None, *, one_
         target, n = Path(folder) / f'timetable_export_{stamp}_{n}', n + 1
     target.mkdir(parents=True)
     room_workbook(config, schedule, target / 'room_schedule_staff.xlsx', start_date, end_date,
-                  one_offs=one_offs, cleared_weeks=cleared_weeks)
+                  one_offs=one_offs, cleared_weeks=cleared_weeks, week_changes=week_changes)
     display_config, displayed = week_view if week_view is not None else (config, schedule)
     timetable_workbook(display_config, displayed, target / 'timetable_by_cohort.xlsx')
     faculty_workbook(display_config, displayed, target / 'faculty_schedule.xlsx')

@@ -121,8 +121,12 @@ class ScheduleEditor:
         if room not in rooms: raise ValueError('Unknown classroom')
         if conflicts or rooms[room]: raise ValueError('; '.join(conflicts+rooms[room]))
         self._remember(); a=dict(course=course,day=day,hour=num(hour),room=room)
-        if index is None: self.schedule.append(a)
-        else: self.schedule[index]=a
+        if index is None:
+            self.schedule.append(a)
+        else:
+            if 'meeting_id' in self.schedule[index]:
+                a['meeting_id'] = self.schedule[index]['meeting_id']
+            self.schedule[index]=a
     def remove(self,index):
         self._remember(); self.schedule.pop(index)
     def undo(self):

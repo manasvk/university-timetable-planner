@@ -360,6 +360,29 @@ class ImportTests(unittest.TestCase):
         self.assertIn('Monday 2027-01-11', (export / 'faculty_csv' / 'Dr. A.csv').read_text())
 
     @unittest.skipUnless(HAS_EXCEL, 'openpyxl not installed')
+    def test_dated_exports_apply_moves_and_cancellations_only_to_their_weeks(self):
+        import openpyxl
+        config = dict(BASE, branches={'S2 CHE': 20},
+                      courses=[dict(name='Regular class', branches=['S2 CHE'], hours=1)])
+        schedule = [dict(course='Regular class', day='Monday', hour=8, room='R1', meeting_id='class-1')]
+        start, end = dt.date(2027, 1, 4), dt.date(2027, 1, 20)
+        changes = {'2027-01-04': {'class-1': dict(day='Tuesday', hour=9, room='R2')},
+                   '2027-01-11': {'class-1': None}}
+        check_one_offs(config, schedule, [], (start, end), week_changes=changes)
+        out = export_all(config, schedule, self.folder, start, end, week_changes=changes)
+        workbook = openpyxl.load_workbook(out / 'room_schedule_staff.xlsx', read_only=True)
+        try:
+            for name, expected_date, expected_time in [('R1', dt.date(2027, 1, 18), '08:00-08:50'),
+                                                       ('R2', dt.date(2027, 1, 5), '09:00-09:50')]:
+                meetings = [(row[0].date(), ' '.join(str(c) for c in row[2:] if c is not None))
+                            for row in workbook[name].iter_rows(min_row=3, values_only=True)
+                            if any(c is not None and 'Regular class' in str(c) for c in row[2:])]
+                self.assertEqual([day for day, _ in meetings], [expected_date])
+                self.assertIn(expected_time, meetings[0][1])
+        finally:
+            workbook.close()
+
+    @unittest.skipUnless(HAS_EXCEL, 'openpyxl not installed')
     def test_cleared_week_excludes_recurring_classes_but_accepts_new_one_offs(self):
         import openpyxl
         config = dict(BASE, branches={'S2 CHE': 20},

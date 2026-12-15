@@ -1,5 +1,9 @@
 import unittest
 import json
+from datetime import date
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+from calendar_schedule import identify_meetings, week_schedule
 from editing import ScheduleEditor
 from scheduler import solve, validate
 class EditingTests(unittest.TestCase):
@@ -91,5 +95,68 @@ class EditingTests(unittest.TestCase):
         self.assertEqual(validate(self.c, editor.schedule), [])
         self.assertTrue(editor.undo())
         self.assertEqual(editor.schedule, before)
+
+    def test_recurring_class_dragged_in_partial_week_targets_the_recurring_meeting(self):
+        from desktop import App
+
+        self.e.place('A only', 'Mon', 9, 'small')
+        self.e.place('Shared', 'Tue', 10, 'large')
+        self.e.schedule = identify_meetings(self.e.schedule)
+        semester = date(2027, 1, 5), date(2027, 1, 15)
+        week = date(2027, 1, 4)
+        event = dict(date='2027-01-05', hour=9, room='small',
+                     course=dict(name='Guest', branches=['B'], hours=1))
+        dated = ScheduleEditor(*week_schedule(self.c, self.e.schedule, week, [event], semester))
+        app = SimpleNamespace(
+            busy=False, active_week=week, editor=dated, recurring=self.e,
+            grid_slot=lambda x, y: ('Tue', 10), card_at=lambda x, y: 0 if x == 0 else 1,
+            canvas=Mock(), drop_target=lambda event: ('Tue', 9), cancel_drag=Mock(), manual=Mock(),
+            generated_config=dated.config, week_changes={}, week_history={}, cleared_weeks=set(),
+            one_offs=[event], semester=semester, show_week=Mock(), status=Mock(),
+        )
+        app.change_week = lambda *args: App.change_week(app, *args)
+        app.split_week_events = lambda: App.split_week_events(app)
+        app.edit_week_meetings = lambda moves: App.edit_week_meetings(app, moves)
+        App.press_grid(app, SimpleNamespace(x=0, y=0))
+        self.assertEqual(app.drag['index'], 0)
+        app.drag['moved'] = True
+        with patch('desktop.MoveDialog') as dialog:
+            App.release_grid(app, SimpleNamespace(x=20, y=0))
+        dialog.assert_called_once_with(app, 0, ('Tue', 9, 'large'), exchange=1)
+        app.edit_week_meetings({0: ('Tue', 9, 'large'), 1: ('Tue', 10, 'small')})
+        _, edited = week_schedule(self.c, self.e.schedule, week, app.one_offs, semester,
+                                  week_changes=app.week_changes)
+        self.assertEqual([(a['course'], a['hour']) for a in edited], [('Shared', 9), ('Guest', 10)])
+        self.assertEqual(self.e.schedule[1]['hour'], 10)
+        saved = json.loads(json.dumps(dict(schedule=self.e.schedule, week_changes=app.week_changes)))
+        self.assertEqual(identify_meetings(saved['schedule']), self.e.schedule)
+        _, reopened = week_schedule(self.c, saved['schedule'], week, app.one_offs, semester,
+                                    week_changes=saved['week_changes'])
+        self.assertEqual(reopened, edited)
+        self.e.place('Shared', 'Tue', 9, 'large', 1)
+        _, following = week_schedule(self.c, self.e.schedule, date(2027, 1, 11), app.one_offs, semester,
+                                      week_changes=app.week_changes)
+        self.assertEqual(next(a['hour'] for a in following if a['course'] == 'Shared'), 9)
+        self.e.undo()
+        App.undo(app)
+        self.assertEqual(app.week_changes, {})
+        self.assertEqual(app.one_offs, [event])
+
+    def test_recurring_edit_rolls_back_when_it_conflicts_with_a_one_off(self):
+        from desktop import App
+
+        self.e.place('Shared', 'Tue', 10, 'large')
+        semester = date(2027, 1, 4), date(2027, 1, 15)
+        event = dict(date='2027-01-12', hour=9, room='small',
+                     course=dict(name='Guest', branches=['A'], hours=1))
+        dated = ScheduleEditor(*week_schedule(self.c, self.e.schedule, semester[0], [event], semester))
+        app = SimpleNamespace(recurring=self.e, editor=dated, one_offs=[event], semester=semester,
+                              cleared_weeks=set(), week_changes={}, generated_config=dated.config,
+                              result={'schedule': dated.schedule})
+        with self.assertRaisesRegex(ValueError, 'Week of 2027-01-11'):
+            App.edit_recurring(app, self.e.rearrange, {0: ('Tue', 9, 'large')})
+        self.assertEqual(self.e.schedule[0]['hour'], 10)
+        self.assertIs(app.generated_config, dated.config)
+        self.assertIs(app.result['schedule'], dated.schedule)
 
 if __name__=='__main__': unittest.main()
