@@ -51,6 +51,8 @@ For example, with L–T–P of 3–1–2 and lecture, tutorial and practical gro
 
 In **Configure → Courses**, select a course and click **Elective groups…**. Pick or type a group name separately for each cohort, or choose **(Required)**. This applies to the course’s lecture, tutorial and lab rows. Two offerings can overlap only if they are alternatives in the same group for every student cohort that would otherwise clash. For example, CSE and Energy can share a Thermodynamics lecture while CSE treats it as a General Engineering elective and Energy treats it as required. Room bookings, faculty clashes and student IDs can still block overlaps. For a cohort with no named groups, older elective flags keep their original behavior. Once a cohort has a named group, an elective without a group cannot overlap other courses for that cohort.
 
+When generating a timetable, the scheduler prefers matching start times for compatible elective alternatives and for labs or tutorials attended by different groups of the same cohort. It still generates a timetable when some of those meetings must run separately. The bundled workbook assumes 20 students per cohort in each Humanities alternative, splitting the cohort’s 40 students between the two choices.
+
 Click **Semester** or **Programme** in the Courses table to sort. A shared course lists all its participating semesters and programmes in the same row. The cohort timetable export gives each semester and programme combination its own sheet.
 
 ## Editing the timetable
