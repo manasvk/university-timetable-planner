@@ -7,8 +7,13 @@ from itertools import combinations
 import heapq, random, re, time
 DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday']
 HOURS=[9,10,11,14,15,16]
+TEACHING_END = 20
+
+def teaching_hours(config):
+    return sorted(h for h in config.get('hours', HOURS) if h < TEACHING_END)
+
 def slots_for(config):
-    return [(d,h) for d in config.get('days',DAYS) for h in sorted(config.get('hours',HOURS)) if not (d.lower() in ('fri','friday') and h>=12)]
+    return [(d,h) for d in config.get('days',DAYS) for h in teaching_hours(config) if not (d.lower() in ('fri','friday') and h>=12)]
 def num(x):
     """Keep whole numbers as int so saved files stay as before; 1.5 stays 1.5."""
     x=float(x); return int(x) if x.is_integer() else x
@@ -21,7 +26,7 @@ def teaching_time(config): return set().union(*(span(d,h,1) for d,h in slots_for
 
 def display_hours(config):
     """Half-hour rows for teaching windows and the lunch break."""
-    return sorted({h + offset for h in config.get('hours', HOURS) for offset in (0, .5)}
+    return sorted({h + offset for h in teaching_hours(config) for offset in (0, .5)}
                   | {12, 12.5, 13, 13.5})
 
 def starts_for(config,duration):
@@ -51,8 +56,10 @@ def conflicting_groups(first, second):
     shared = first['audience'] & second['audience']
     if first['offering'] == second['offering']:
         return shared
-    alternatives = first['elective_cohorts'] & second['elective_cohorts']
-    return {(cohort, group) for cohort, group in shared if cohort not in alternatives}
+    choices = first['elective_groups']
+    other_choices = second['elective_groups']
+    return {(cohort, group) for cohort, group in shared
+            if cohort not in choices or choices[cohort] != other_choices.get(cohort)}
 
 def prepare(config):
     branches,rooms,rows=(config[k] for k in ('branches','rooms','courses'))
@@ -72,6 +79,10 @@ def prepare(config):
         electives = c.get('elective_cohorts', [])
         if not isinstance(electives, list) or any(not isinstance(b, str) or b not in bs for b in electives):
             raise ValueError('Elective cohorts must be a list of participating cohorts: ' + name)
+        choices = c.get('elective_groups', {})
+        if not isinstance(choices, dict) or any(
+                b not in bs or not isinstance(group, str) or not group.strip() for b, group in choices.items()):
+            raise ValueError('Elective groups must map participating cohorts to non-empty group names: ' + name)
         if not set(selected)<=bs: raise ValueError('Invalid group branch: '+name)
         audience=set(); count=0
         for b in bs:
@@ -84,20 +95,26 @@ def prepare(config):
         starts=starts_for(config,duration)
         if not eligible or not starts: raise ValueError('No suitable room or contiguous time for '+name)
         by[name]=dict(branches=bs,audience=audience,hours=n,duration=duration,students=count,student_ids=ids,faculty={faculty_key(f) for f in teachers if faculty_key(f)},rooms=eligible,starts=starts,room_type=kind,
-                      elective_cohorts=set(electives),offering=offering_name(name),allowed_rooms=allowed)
+                      elective_cohorts=set(electives), elective_groups={b: g.strip().casefold() for b, g in choices.items()},
+                      offering=offering_name(name),allowed_rooms=allowed)
+    # Keep saved timetables with the original elective flags compatible. Once a
+    # cohort uses named groups, only its explicit group assignments allow overlaps.
+    grouped_cohorts = set().union(*(row['elective_groups'] for row in by.values()))
+    for row in by.values():
+        row['elective_groups'].update(dict.fromkeys(row['elective_cohorts'] - grouped_cohorts, ''))
     graph={c:set() for c in by}
     for a,b in combinations(by,2):
         if conflicting_groups(by[a], by[b]) or by[a]['student_ids']&by[b]['student_ids'] or by[a]['faculty']&by[b]['faculty']: graph[a].add(b);graph[b].add(a)
     for g in set().union(*(v['audience'] for v in by.values())):
         required = 0
-        elective_load = Counter()
+        elective_load = defaultdict(Counter)
         for v in by.values():
             if g in v['audience']:
-                if g[0] in v['elective_cohorts']:
-                    elective_load[v['offering']] += v['hours']
+                if g[0] in v['elective_groups']:
+                    elective_load[v['elective_groups'][g[0]]][v['offering']] += v['hours']
                 else:
                     required += v['hours']
-        if required + max(elective_load.values(), default=0) > len(slots):
+        if required + sum(max(load.values()) for load in elective_load.values()) > len(slots):
             raise ValueError('Too many hours for '+str(g))
     for key,teacher in faculty_names(config).items():
         load=sum(v['hours'] for v in by.values() if key in v['faculty'])

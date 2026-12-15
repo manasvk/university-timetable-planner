@@ -30,6 +30,7 @@ ALIASES = {
     'L': ('L',), 'T': ('T',), 'P': ('P',),
     'students': ('No. of students', 'Number of students', 'Students', 'Enrolment', 'Enrollment'),
     'course_type': ('Course type', 'Offering type'),
+    'elective_group': ('Elective group',),
     'groups': ('No. of groups for tutorial/Practical', 'No. of groups', 'Groups'),
     'programme_groups': ('Groups per programme', 'Groups per program'),
     'lecture_groups': ('Lecture groups', 'No. of lecture groups'),
@@ -274,13 +275,20 @@ def build_config(path, base):
             code=code, title='', ltp=ltp, cohorts=Counter(), faculty=[], tutorial_faculty=[],
             lab_faculty=[], groups=0, programme_groups={}, section=section, split='', lab_rooms=[],
             lecture_groups=0, component_groups={'tutorial_groups': {}, 'lab_groups': {}},
-            row=row, elective={}))
+            row=row, elective={}, elective_groups={}))
         offering['title'] = offering['title'] or ' '.join(record.get('title', '').split())
         offering['cohorts'][cohort] += students
         course_type = _key(record.get('course_type'))
         is_elective = course_type in {'elective', 'openelective', 'programelective',
                                       'programmeelective', 'departmentalelective', 'professionalelective'}
         offering['elective'][cohort] = offering['elective'].get(cohort, True) and is_elective
+        elective_group = record.get('elective_group', '')
+        if elective_group:
+            if course_type and not is_elective:
+                raise ValueError(f'Row {row}: a required course cannot have an Elective group')
+            existing = offering['elective_groups'].setdefault(cohort, elective_group)
+            if existing.casefold() != elective_group.casefold():
+                raise ValueError(f'Row {row}: conflicting elective groups for {code} in {cohort}')
         offering['groups'] = max(offering['groups'], int(_number(record.get('groups', ''), 'No. of groups', row)))
         lecture_groups = _group_number(record, 'lecture_groups')
         if lecture_groups:
@@ -384,6 +392,10 @@ def build_config(path, base):
             electives = [cohort for cohort in attending if offering['elective'][cohort]]
             if electives:
                 extra['elective_cohorts'] = electives
+            choices = {cohort: offering['elective_groups'][cohort]
+                       for cohort in attending if cohort in offering['elective_groups']}
+            if choices:
+                extra['elective_groups'] = choices
             lengths = list(dict.fromkeys(blocks))
             for i, length in enumerate(lengths, 1):
                 suffix = label if len(lengths) == 1 else f'{label} {i}'

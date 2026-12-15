@@ -1,5 +1,5 @@
 """Conflict-aware manual editing; incomplete timetables are permitted."""
-from scheduler import clock, conflicting_groups, faculty_names, num, prepare, span, teaching_time, validate
+from scheduler import TEACHING_END, clock, conflicting_groups, faculty_names, num, prepare, span, teaching_time, validate
 from collections import Counter
 
 class ScheduleEditor:
@@ -72,6 +72,8 @@ class ScheduleEditor:
                 _, start = closed[0]
                 if day.lower() in ('fri', 'friday') and start >= 12:
                     reason = f'Friday teaching ends at 12:00. This session reaches {clock(start)}.'
+                elif start >= TEACHING_END:
+                    reason = f'Teaching ends at {clock(TEACHING_END)}. This session would finish at {clock(hour + info["duration"])}.'
                 elif 12 <= start < 14:
                     reason = f'This session reaches the lunch break at {clock(start)}.'
                 else:

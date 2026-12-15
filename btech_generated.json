@@ -50,8 +50,7 @@
       16,
       17,
       18,
-      19,
-      20
+      19
     ],
     "courses": [
       {
@@ -2375,595 +2374,565 @@
   },
   "schedule": [
     {
-      "course": "ACML1002 The Art and Science of Building Molecules and Materials [Lecture]",
+      "course": "AESL2020 Programming with Data Structures [Lecture]",
+      "day": "Monday",
+      "hour": 8,
+      "room": "M2-2-007"
+    },
+    {
+      "course": "ACOL1101 Programming with Data Structures [Lecture]",
       "day": "Monday",
       "hour": 8,
       "room": "M2-2-015"
     },
     {
-      "course": "ASBL100 Introductory Biology for Engineers [Lab Y3 EEN-B]",
+      "course": "ACMP1000 Chemistry Laboratory [Lab Y1 EEN-B]",
       "day": "Monday",
       "hour": 8,
-      "room": "M3-0-004"
+      "room": "M3-0-022"
     },
     {
-      "course": "AMTL2006 Introduction to Probability Theory and Stochastic Processes [Lecture]",
+      "course": "AELL1000 Introduction to Electrical Engineering [Tutorial Y1 CHE-B]",
       "day": "Monday",
       "hour": 8,
       "room": "M4-0-006"
     },
     {
-      "course": "ACHL2001 Numerical Analysis for Chemical Engineers [Lecture]",
+      "course": "ACOL1000 Introduction to Programming [Lab Y1 ELE-A]",
       "day": "Monday",
       "hour": 8,
-      "room": "M4-0-017"
+      "room": "M4-0-018"
     },
     {
-      "course": "ACOL351 Analysis and Design of Algorithms [Tutorial Y3 CSE-A]",
+      "course": "ASBL1100 Biology for Engineers: Microbes in health and disease [Lecture]",
+      "day": "Monday",
+      "hour": 8,
+      "room": "M4-0-019"
+    },
+    {
+      "course": "AENL226 Power Electronics and Power Systems [Lecture]",
       "day": "Monday",
       "hour": 8,
       "room": "M4-0-021"
     },
     {
-      "course": "AHUL256 Critical Thinking [Tutorial Y3 CSE-A]",
-      "day": "Monday",
-      "hour": 9,
-      "room": "M2-2-031"
-    },
-    {
-      "course": "AMTL1001 Calculus [Lecture]",
+      "course": "AHSL2675 Environment, Development and Society [Lecture]",
       "day": "Monday",
       "hour": 9,
       "room": "M4-0-005"
     },
     {
-      "course": "ACOL1101 Programming with Data Structures [Lecture]",
+      "course": "ACML1002 The Art and Science of Building Molecules and Materials [Lecture]",
       "day": "Monday",
       "hour": 9,
       "room": "M4-0-017"
     },
     {
-      "course": "ACHL2002 Chemical Engineering Thermodynamics [Lecture]",
+      "course": "ACOL333 Principles of Artificial Intelligence [Lecture]",
       "day": "Monday",
-      "hour": 10,
-      "room": "M2-2-009"
+      "hour": 9,
+      "room": "M4-0-021"
     },
     {
-      "course": "AMLL1001 Introduction to Material Science and Engineering [Lecture]",
+      "course": "AMTL1001 Calculus [Tutorial Y1 EEN-A]",
       "day": "Monday",
-      "hour": 10,
-      "room": "M2-2-015"
+      "hour": 9,
+      "room": "M4-1-017"
     },
     {
-      "course": "ASBL100 Introductory Biology for Engineers [Lab Y3 EEN-A]",
+      "course": "AGRL130 Innovation, Entrepreneurship, and Sustainability [Lecture]",
       "day": "Monday",
       "hour": 10,
-      "room": "M3-1-029"
+      "room": "M2-2-031"
     },
     {
-      "course": "AELL1000 Introduction to Electrical Engineering [Tutorial Y1 CHE-A]",
+      "course": "AELL1000 Introduction to Electrical Engineering [Lab Y1 CHE-A]",
       "day": "Monday",
       "hour": 10,
-      "room": "M4-0-017"
+      "room": "M3-1-014"
     },
     {
-      "course": "ACOL331 Operating System [Lecture]",
+      "course": "ACOL1000 Introduction to Programming [Lab Y1 CHE-B]",
+      "day": "Monday",
+      "hour": 10,
+      "room": "M4-0-018"
+    },
+    {
+      "course": "AMTL2006 Introduction to Probability Theory and Stochastic Processes [Lecture]",
       "day": "Monday",
       "hour": 10,
       "room": "M4-1-011"
     },
     {
-      "course": "ACML1001 Structural Insights into atoms and molecules [Tutorial Y1 ELE-A]",
+      "course": "ACML1002 The Art and Science of Building Molecules and Materials [Tutorial Y1 CSE-A]",
       "day": "Monday",
-      "hour": 10,
-      "room": "M4-1-017"
+      "hour": 11,
+      "room": "M2-2-009"
+    },
+    {
+      "course": "ACHL1002 Material and Energy Balances [Lecture]",
+      "day": "Monday",
+      "hour": 11,
+      "room": "M2-2-031"
+    },
+    {
+      "course": "AHUL261 Introduction to Psychology [Lecture]",
+      "day": "Monday",
+      "hour": 11,
+      "room": "M4-0-011"
+    },
+    {
+      "course": "AMTL1001 Calculus [Tutorial Y1 ELE-A]",
+      "day": "Monday",
+      "hour": 11,
+      "room": "M4-0-017"
     },
     {
       "course": "ACOL2010 Data Science [Lecture]",
       "day": "Monday",
       "hour": 11,
-      "room": "M2-2-015"
+      "room": "M4-1-011"
     },
     {
-      "course": "AMTL1001 Calculus [Lecture]",
+      "course": "AENP225 Electrical Energy Laboratory [Lab Y3 EEN-B]",
       "day": "Monday",
-      "hour": 11,
+      "hour": 14,
+      "room": "M3-0-004"
+    },
+    {
+      "course": "ACML1001 Structural Insights into atoms and molecules [Lecture]",
+      "day": "Monday",
+      "hour": 14,
       "room": "M4-0-005"
     },
     {
-      "course": "AHUL261 Introduction to Psychology [Tutorial Y3 EEN-B]",
-      "day": "Monday",
-      "hour": 11,
-      "room": "M4-1-011"
-    },
-    {
-      "course": "AESL2060 Circuit Analysis and Control Systems [Lecture]",
-      "day": "Monday",
-      "hour": 11,
-      "room": "M4-1-017"
-    },
-    {
-      "course": "AMTL2008 Introduction to Probability and Statistics [Lecture]",
+      "course": "ACOL331 Operating System [Lecture]",
       "day": "Monday",
       "hour": 14,
-      "room": "M2-2-015"
-    },
-    {
-      "course": "ACOL1000 Introduction to Programming [Lab Y1 EEN-A]",
-      "day": "Monday",
-      "hour": 14,
-      "room": "M3-1-009"
-    },
-    {
-      "course": "AMEL1140 Thermodynamics [Lecture]",
-      "day": "Monday",
-      "hour": 14,
-      "room": "M4-0-011"
-    },
-    {
-      "course": "AMTL1001 Calculus [Tutorial Y1 EEN-B]",
-      "day": "Monday",
-      "hour": 14,
-      "room": "M4-0-017"
-    },
-    {
-      "course": "AHUL256 Critical Thinking [Lecture]",
-      "day": "Monday",
-      "hour": 14,
-      "room": "M4-1-011"
-    },
-    {
-      "course": "AGRL130 Innovation, Entrepreneurship, and Sustainability [Lecture]",
-      "day": "Monday",
-      "hour": 15,
-      "room": "M2-2-009"
-    },
-    {
-      "course": "ACOL1000 Introduction to Programming [Lab Y1 CHE-B]",
-      "day": "Monday",
-      "hour": 15,
-      "room": "M3-0-004"
+      "room": "M4-0-019"
     },
     {
       "course": "AELL1000 Introduction to Electrical Engineering (Y2) [Lecture]",
       "day": "Monday",
-      "hour": 15,
-      "room": "M4-0-011"
+      "hour": 14,
+      "room": "M4-1-017"
     },
     {
-      "course": "ACML1002 The Art and Science of Building Molecules and Materials [Tutorial Y1 CSE-A]",
+      "course": "APYL1001 Introduction to Electrodynamics [Tutorial Y1 ELE-B]",
       "day": "Monday",
       "hour": 15,
-      "room": "M4-1-011"
-    },
-    {
-      "course": "APYL1001 Introduction to Electrodynamics [Lecture]",
-      "day": "Monday",
-      "hour": 16,
       "room": "M2-2-009"
+    },
+    {
+      "course": "ACMP1000 Chemistry Laboratory [Lab Y1 CSE-B]",
+      "day": "Monday",
+      "hour": 15,
+      "room": "M3-1-031"
     },
     {
       "course": "AHSL2062 Social Psychological Approaches to Health & Wellbeing [Lecture]",
       "day": "Monday",
-      "hour": 16,
+      "hour": 15,
       "room": "M4-0-005"
     },
     {
-      "course": "AHUL261 Introduction to Psychology [Tutorial Y3 CSE-A]",
+      "course": "ACOL351 Analysis and Design of Algorithms [Lecture]",
+      "day": "Monday",
+      "hour": 15,
+      "room": "M4-0-017"
+    },
+    {
+      "course": "AMTL1001 Calculus [Tutorial Y1 CHE-A]",
+      "day": "Monday",
+      "hour": 15,
+      "room": "M4-1-017"
+    },
+    {
+      "course": "ACML1001 Structural Insights into atoms and molecules [Tutorial Y1 CSE-A]",
       "day": "Monday",
       "hour": 16,
-      "room": "M4-0-006"
+      "room": "M2-2-007"
     },
     {
-      "course": "ACOL1101 Programming with Data Structures [Lab Y2 CSE-B]",
+      "course": "ACOL2015 Digital Logic and System Design [Lab Y2 CSE-A]",
       "day": "Monday",
-      "hour": 17,
-      "room": "M3-0-004"
+      "hour": 16,
+      "room": "M3-1-004"
     },
     {
-      "course": "ACOL331 Operating System [Lab Y3 CSE-B]",
+      "course": "AENP200 Energy Technology Lab [Lab Y3 EEN-A]",
       "day": "Monday",
-      "hour": 17,
-      "room": "M3-1-031"
+      "hour": 16,
+      "room": "M3-1-009"
     },
     {
-      "course": "AESL2020 Programming with Data Structures [Lecture]",
+      "course": "AELL1000 Introduction to Electrical Engineering (Y2) [Lab Y2 CSE-B]",
       "day": "Monday",
-      "hour": 17,
+      "hour": 16,
+      "room": "M3-1-014"
+    },
+    {
+      "course": "AMTL2008 Introduction to Probability and Statistics [Tutorial Y2 CHE-B]",
+      "day": "Monday",
+      "hour": 16,
       "room": "M4-0-021"
     },
     {
-      "course": "AMLL1001 Introduction to Material Science and Engineering [Lab Y2 CSE-A]",
+      "course": "ACML1002 The Art and Science of Building Molecules and Materials (Y2) [Tutorial Y2 EEN-B]",
       "day": "Monday",
-      "hour": 18,
-      "room": "M3-0-022"
+      "hour": 16,
+      "room": "M4-1-011"
     },
     {
-      "course": "AMTL1001 Calculus [Tutorial Y1 EEN-A]",
+      "course": "AELL1000 Introduction to Electrical Engineering [Lab Y1 EEN-A]",
+      "day": "Monday",
+      "hour": 17,
+      "room": "M3-1-029"
+    },
+    {
+      "course": "ACHL2002 Chemical Engineering Thermodynamics [Lecture]",
+      "day": "Monday",
+      "hour": 18,
+      "room": "M2-2-007"
+    },
+    {
+      "course": "AHUL261 Introduction to Psychology [Tutorial Y3 CSE-B]",
+      "day": "Monday",
+      "hour": 18,
+      "room": "M4-0-011"
+    },
+    {
+      "course": "AMEL1140 Thermodynamics [Lecture]",
       "day": "Monday",
       "hour": 18,
       "room": "M4-0-017"
     },
     {
-      "course": "AMTL2008 Introduction to Probability and Statistics [Tutorial Y2 CHE-B]",
+      "course": "ACOL1000 Introduction to Programming [Lecture]",
       "day": "Monday",
-      "hour": 18,
+      "hour": 19,
+      "room": "M4-0-005"
+    },
+    {
+      "course": "ACHL1002 Material and Energy Balances [Tutorial Y2 CHE-A]",
+      "day": "Monday",
+      "hour": 19,
+      "room": "M4-0-006"
+    },
+    {
+      "course": "AHUL256 Critical Thinking [Lecture]",
+      "day": "Monday",
+      "hour": 19,
       "room": "M4-0-021"
     },
     {
       "course": "ACML1002 The Art and Science of Building Molecules and Materials (Y2) [Lecture]",
       "day": "Monday",
-      "hour": 18,
+      "hour": 19,
       "room": "M4-1-011"
     },
     {
-      "course": "AENL226 Power Electronics and Power Systems [Lecture]",
-      "day": "Monday",
-      "hour": 19,
+      "course": "ACML1001 Structural Insights into atoms and molecules [Tutorial Y1 EEN-A]",
+      "day": "Tuesday",
+      "hour": 8,
       "room": "M2-2-015"
     },
     {
-      "course": "ACML1002 The Art and Science of Building Molecules and Materials [Tutorial Y1 CHE-A]",
-      "day": "Monday",
-      "hour": 19,
-      "room": "M2-2-031"
-    },
-    {
-      "course": "ACOL1000 Introduction to Programming [Lab Y1 EEN-B]",
-      "day": "Monday",
-      "hour": 19,
-      "room": "M3-1-009"
-    },
-    {
-      "course": "ACML1001 Structural Insights into atoms and molecules [Tutorial Y1 ELE-B]",
-      "day": "Monday",
-      "hour": 20,
-      "room": "M2-2-009"
-    },
-    {
-      "course": "ACML1001 Structural Insights into atoms and molecules [Tutorial Y1 CSE-B]",
-      "day": "Monday",
-      "hour": 20,
-      "room": "M2-2-031"
-    },
-    {
-      "course": "AENL228 Measurement and Instrumentation for Energy Systems [Lecture]",
-      "day": "Monday",
-      "hour": 20,
-      "room": "M4-0-006"
-    },
-    {
-      "course": "ASBL1100 Biology for Engineers: Microbes in health and disease [Lecture]",
-      "day": "Monday",
-      "hour": 20,
-      "room": "M4-1-017"
-    },
-    {
-      "course": "AMTL2006 Introduction to Probability Theory and Stochastic Processes [Tutorial Y2 CSE-A]",
+      "course": "ACOL1000 Introduction to Programming [Lab Y1 CHE-A]",
       "day": "Tuesday",
       "hour": 8,
-      "room": "M2-2-031"
-    },
-    {
-      "course": "ACOL1000 Introduction to Programming [Lab Y1 CSE-B]",
-      "day": "Tuesday",
-      "hour": 8,
-      "room": "M3-1-009"
-    },
-    {
-      "course": "ACHL1002 Material and Energy Balances [Tutorial Y2 CHE-A]",
-      "day": "Tuesday",
-      "hour": 8,
-      "room": "M4-1-011"
-    },
-    {
-      "course": "ACOD310 Mini Project [Activity]",
-      "day": "Tuesday",
-      "hour": 9,
-      "room": "M2-2-015"
-    },
-    {
-      "course": "ACOL1000 Introduction to Programming [Lab Y1 CSE-A]",
-      "day": "Tuesday",
-      "hour": 9,
-      "room": "M3-1-004"
-    },
-    {
-      "course": "AELL1000 Introduction to Electrical Engineering [Lab Y1 EEN-A]",
-      "day": "Tuesday",
-      "hour": 9,
       "room": "M3-1-014"
-    },
-    {
-      "course": "ACOL2015 Digital Logic and System Design [Lab Y2 CSE-B]",
-      "day": "Tuesday",
-      "hour": 9,
-      "room": "M4-0-018"
-    },
-    {
-      "course": "AESL2020 Programming with Data Structures [Lecture]",
-      "day": "Tuesday",
-      "hour": 9,
-      "room": "M4-0-019"
-    },
-    {
-      "course": "AMTL1001 Calculus [Tutorial Y1 ELE-A]",
-      "day": "Tuesday",
-      "hour": 10,
-      "room": "M2-2-007"
-    },
-    {
-      "course": "AMEL1140 Thermodynamics [Lab Y2 CSE-A]",
-      "day": "Tuesday",
-      "hour": 10,
-      "room": "M3-1-009"
-    },
-    {
-      "course": "ACHL2002 Chemical Engineering Thermodynamics [Lecture]",
-      "day": "Tuesday",
-      "hour": 10,
-      "room": "M4-1-011"
-    },
-    {
-      "course": "AESL2061 Electrical Machines [Lecture]",
-      "day": "Tuesday",
-      "hour": 11,
-      "room": "M2-2-015"
-    },
-    {
-      "course": "AENL226 Power Electronics and Power Systems [Tutorial Y3 EEN-B]",
-      "day": "Tuesday",
-      "hour": 11,
-      "room": "M2-2-031"
-    },
-    {
-      "course": "ACML1001 Structural Insights into atoms and molecules [Lecture]",
-      "day": "Tuesday",
-      "hour": 11,
-      "room": "M4-0-005"
     },
     {
       "course": "ACHL2001 Numerical Analysis for Chemical Engineers [Lecture]",
       "day": "Tuesday",
-      "hour": 11,
-      "room": "M4-0-017"
-    },
-    {
-      "course": "AMTL2006 Introduction to Probability Theory and Stochastic Processes [Tutorial Y2 CSE-B]",
-      "day": "Tuesday",
-      "hour": 14,
-      "room": "M2-2-031"
-    },
-    {
-      "course": "ACOL1000 Introduction to Programming [Lab Y1 ELE-A]",
-      "day": "Tuesday",
-      "hour": 14,
-      "room": "M4-0-018"
-    },
-    {
-      "course": "AENL228 Measurement and Instrumentation for Energy Systems [Lecture]",
-      "day": "Tuesday",
-      "hour": 14,
-      "room": "M4-0-021"
-    },
-    {
-      "course": "APYL1001 Introduction to Electrodynamics [Tutorial Y1 CSE-A]",
-      "day": "Tuesday",
-      "hour": 14,
-      "room": "M4-1-011"
-    },
-    {
-      "course": "ASBL100 Introductory Biology for Engineers [Lecture]",
-      "day": "Tuesday",
-      "hour": 15,
-      "room": "M2-2-009"
-    },
-    {
-      "course": "ACMP1000 Chemistry Laboratory [Lab Y1 CHE-A]",
-      "day": "Tuesday",
-      "hour": 15,
-      "room": "M3-1-029"
+      "hour": 8,
+      "room": "M4-0-011"
     },
     {
       "course": "ACMP1000 Chemistry Laboratory [Lab Y1 ELE-B]",
       "day": "Tuesday",
-      "hour": 15,
+      "hour": 8,
+      "room": "M4-0-018"
+    },
+    {
+      "course": "ACOL1101 Programming with Data Structures [Lab Y2 CSE-B]",
+      "day": "Tuesday",
+      "hour": 9,
+      "room": "M3-0-004"
+    },
+    {
+      "course": "AELL1000 Introduction to Electrical Engineering (Y2) [Lab Y2 CSE-A]",
+      "day": "Tuesday",
+      "hour": 9,
       "room": "M3-1-031"
     },
     {
-      "course": "AHSL2062 Social Psychological Approaches to Health & Wellbeing [Lecture]",
+      "course": "ASBL100 Introductory Biology for Engineers [Lecture]",
       "day": "Tuesday",
-      "hour": 15,
-      "room": "M4-0-005"
-    },
-    {
-      "course": "AELL1000 Introduction to Electrical Engineering [Tutorial Y1 EEN-A]",
-      "day": "Tuesday",
-      "hour": 15,
-      "room": "M4-0-006"
-    },
-    {
-      "course": "ACOL351 Analysis and Design of Algorithms [Lecture]",
-      "day": "Tuesday",
-      "hour": 15,
-      "room": "M4-1-011"
-    },
-    {
-      "course": "APYL1001 Introduction to Electrodynamics [Tutorial Y1 CSE-B]",
-      "day": "Tuesday",
-      "hour": 16,
-      "room": "M2-2-031"
-    },
-    {
-      "course": "ACMP1000 Chemistry Laboratory [Lab Y1 EEN-B]",
-      "day": "Tuesday",
-      "hour": 16,
-      "room": "M3-1-009"
-    },
-    {
-      "course": "ACHL1002 Material and Energy Balances [Lecture]",
-      "day": "Tuesday",
-      "hour": 16,
-      "room": "M4-0-006"
-    },
-    {
-      "course": "AGRL130 Innovation, Entrepreneurship, and Sustainability [Lecture]",
-      "day": "Tuesday",
-      "hour": 16,
-      "room": "M4-0-021"
-    },
-    {
-      "course": "ACOL2015 Digital Logic and System Design [Lecture]",
-      "day": "Tuesday",
-      "hour": 16,
-      "room": "M4-1-017"
-    },
-    {
-      "course": "ACMP1000 Chemistry Laboratory [Lab Y1 CHE-B]",
-      "day": "Tuesday",
-      "hour": 17,
-      "room": "M3-1-014"
-    },
-    {
-      "course": "AENL226 Power Electronics and Power Systems [Tutorial Y3 EEN-A]",
-      "day": "Tuesday",
-      "hour": 17,
-      "room": "M4-0-006"
-    },
-    {
-      "course": "AHUL256 Critical Thinking [Tutorial Y3 CSE-B]",
-      "day": "Tuesday",
-      "hour": 17,
+      "hour": 9,
       "room": "M4-0-011"
     },
     {
-      "course": "AESL2060 Circuit Analysis and Control Systems [Lecture]",
+      "course": "ACHL1002 Material and Energy Balances [Tutorial Y2 CHE-B]",
       "day": "Tuesday",
-      "hour": 17,
+      "hour": 9,
+      "room": "M4-0-017"
+    },
+    {
+      "course": "AMEL1140 Thermodynamics [Lab Y2 EEN-A]",
+      "day": "Tuesday",
+      "hour": 10,
+      "room": "M3-1-004"
+    },
+    {
+      "course": "AMEL1140 Thermodynamics [Lab Y2 EEN-B]",
+      "day": "Tuesday",
+      "hour": 10,
+      "room": "M3-1-014"
+    },
+    {
+      "course": "ACML1001 Structural Insights into atoms and molecules [Tutorial Y1 ELE-A]",
+      "day": "Tuesday",
+      "hour": 10,
+      "room": "M4-0-017"
+    },
+    {
+      "course": "AENL226 Power Electronics and Power Systems [Lecture]",
+      "day": "Tuesday",
+      "hour": 10,
       "room": "M4-0-021"
-    },
-    {
-      "course": "AELL1000 Introduction to Electrical Engineering (Y2) [Lecture]",
-      "day": "Tuesday",
-      "hour": 17,
-      "room": "M4-1-011"
-    },
-    {
-      "course": "ACML1001 Structural Insights into atoms and molecules [Tutorial Y1 CSE-A]",
-      "day": "Tuesday",
-      "hour": 17,
-      "room": "M4-1-017"
-    },
-    {
-      "course": "AHSL2675 Environment, Development and Society [Lecture]",
-      "day": "Tuesday",
-      "hour": 18,
-      "room": "M4-0-005"
-    },
-    {
-      "course": "AHUL261 Introduction to Psychology [Lecture]",
-      "day": "Tuesday",
-      "hour": 19,
-      "room": "M4-0-006"
-    },
-    {
-      "course": "ACOL2010 Data Science [Lecture]",
-      "day": "Tuesday",
-      "hour": 19,
-      "room": "M4-0-021"
-    },
-    {
-      "course": "AMTL1001 Calculus [Tutorial Y1 CSE-B]",
-      "day": "Tuesday",
-      "hour": 20,
-      "room": "M2-2-007"
     },
     {
       "course": "AHUL256 Critical Thinking [Lecture]",
       "day": "Tuesday",
-      "hour": 20,
+      "hour": 11,
       "room": "M4-0-017"
     },
     {
-      "course": "AMEL1140 Thermodynamics [Lecture]",
+      "course": "APYL1001 Introduction to Electrodynamics [Tutorial Y1 CSE-A]",
       "day": "Tuesday",
-      "hour": 20,
-      "room": "M4-1-017"
-    },
-    {
-      "course": "ASBL100 Introductory Biology for Engineers [Lecture]",
-      "day": "Wednesday",
-      "hour": 8,
-      "room": "M2-2-009"
-    },
-    {
-      "course": "ACHL2001 Numerical Analysis for Chemical Engineers [Lab Y2 CHE-A]",
-      "day": "Wednesday",
-      "hour": 8,
-      "room": "M3-0-022"
-    },
-    {
-      "course": "ACOL2010 Data Science [Lab Y2 CSE-A]",
-      "day": "Wednesday",
-      "hour": 8,
-      "room": "M3-1-014"
-    },
-    {
-      "course": "AHUL261 Introduction to Psychology [Tutorial Y3 CSE-B]",
-      "day": "Wednesday",
-      "hour": 8,
-      "room": "M4-0-006"
-    },
-    {
-      "course": "AELL1000 Introduction to Electrical Engineering [Lecture]",
-      "day": "Wednesday",
-      "hour": 8,
+      "hour": 11,
       "room": "M4-1-011"
     },
     {
-      "course": "AELL1000 Introduction to Electrical Engineering (Y2) [Lab Y2 CSE-B]",
-      "day": "Wednesday",
-      "hour": 9,
+      "course": "ACOL1101 Programming with Data Structures [Lecture]",
+      "day": "Tuesday",
+      "hour": 11,
+      "room": "M4-1-017"
+    },
+    {
+      "course": "ASBL100 Introductory Biology for Engineers [Lab Y3 EEN-A]",
+      "day": "Tuesday",
+      "hour": 14,
       "room": "M3-1-029"
     },
     {
-      "course": "ACML1001 Structural Insights into atoms and molecules [Lecture]",
-      "day": "Wednesday",
-      "hour": 9,
+      "course": "AHSL2675 Environment, Development and Society [Lecture]",
+      "day": "Tuesday",
+      "hour": 14,
+      "room": "M4-0-005"
+    },
+    {
+      "course": "AMTL1001 Calculus [Tutorial Y1 CHE-B]",
+      "day": "Tuesday",
+      "hour": 14,
+      "room": "M4-0-019"
+    },
+    {
+      "course": "ACOL351 Analysis and Design of Algorithms [Lecture]",
+      "day": "Tuesday",
+      "hour": 14,
+      "room": "M4-1-017"
+    },
+    {
+      "course": "ACOL1000 Introduction to Programming [Lecture]",
+      "day": "Tuesday",
+      "hour": 15,
+      "room": "M4-0-005"
+    },
+    {
+      "course": "AESL2061 Electrical Machines [Lecture]",
+      "day": "Tuesday",
+      "hour": 15,
+      "room": "M4-0-011"
+    },
+    {
+      "course": "ACOL2015 Digital Logic and System Design [Lecture]",
+      "day": "Tuesday",
+      "hour": 15,
+      "room": "M4-0-019"
+    },
+    {
+      "course": "ACHL2002 Chemical Engineering Thermodynamics [Lecture]",
+      "day": "Tuesday",
+      "hour": 16,
+      "room": "M2-2-015"
+    },
+    {
+      "course": "ADAN1100 Life Skills 1 [Activity]",
+      "day": "Tuesday",
+      "hour": 16,
       "room": "M4-0-005"
     },
     {
       "course": "ACOL333 Principles of Artificial Intelligence [Lecture]",
-      "day": "Wednesday",
-      "hour": 9,
-      "room": "M4-0-006"
-    },
-    {
-      "course": "AHUL261 Introduction to Psychology [Tutorial Y3 EEN-A]",
-      "day": "Wednesday",
-      "hour": 9,
+      "day": "Tuesday",
+      "hour": 16,
       "room": "M4-0-019"
     },
     {
-      "course": "AMLL1001 Introduction to Material Science and Engineering [Lab Y2 EEN-A]",
-      "day": "Wednesday",
-      "hour": 10,
-      "room": "M3-1-031"
+      "course": "AMLL1001 Introduction to Material Science and Engineering [Lecture]",
+      "day": "Tuesday",
+      "hour": 16,
+      "room": "M4-1-017"
     },
     {
-      "course": "AMEL1140 Thermodynamics [Lab Y2 EEN-B]",
-      "day": "Wednesday",
-      "hour": 10,
-      "room": "M4-0-018"
+      "course": "AELL1000 Introduction to Electrical Engineering (Y2) [Tutorial Y2 CSE-A]",
+      "day": "Tuesday",
+      "hour": 17,
+      "room": "M2-2-009"
+    },
+    {
+      "course": "AELL1000 Introduction to Electrical Engineering [Tutorial Y1 EEN-B]",
+      "day": "Tuesday",
+      "hour": 17,
+      "room": "M2-2-015"
+    },
+    {
+      "course": "ACOL331 Operating System [Lecture]",
+      "day": "Tuesday",
+      "hour": 17,
+      "room": "M2-2-031"
+    },
+    {
+      "course": "ACOL2015 Digital Logic and System Design [Lab Y2 CSE-B]",
+      "day": "Tuesday",
+      "hour": 17,
+      "room": "M3-0-022"
     },
     {
       "course": "AMTL2008 Introduction to Probability and Statistics [Lecture]",
-      "day": "Wednesday",
-      "hour": 10,
+      "day": "Tuesday",
+      "hour": 17,
+      "room": "M4-0-006"
+    },
+    {
+      "course": "AMTL1001 Calculus [Tutorial Y1 CSE-B]",
+      "day": "Tuesday",
+      "hour": 17,
       "room": "M4-0-019"
     },
     {
-      "course": "ACOL1101 Programming with Data Structures [Lecture]",
+      "course": "ACML1002 The Art and Science of Building Molecules and Materials [Tutorial Y1 CHE-B]",
+      "day": "Tuesday",
+      "hour": 17,
+      "room": "M4-1-017"
+    },
+    {
+      "course": "AHUL261 Introduction to Psychology [Lecture]",
+      "day": "Tuesday",
+      "hour": 18,
+      "room": "M2-2-007"
+    },
+    {
+      "course": "AMTL2006 Introduction to Probability Theory and Stochastic Processes [Tutorial Y2 CSE-A]",
+      "day": "Tuesday",
+      "hour": 18,
+      "room": "M2-2-009"
+    },
+    {
+      "course": "ASBP1100 Experimental Biology for Engineers [Lab Y2 CHE-A]",
+      "day": "Tuesday",
+      "hour": 18,
+      "room": "M3-1-004"
+    },
+    {
+      "course": "ACHL2002 Chemical Engineering Thermodynamics [Tutorial Y2 CHE-B]",
+      "day": "Tuesday",
+      "hour": 18,
+      "room": "M4-0-006"
+    },
+    {
+      "course": "AESL2060 Circuit Analysis and Control Systems [Lecture]",
+      "day": "Tuesday",
+      "hour": 18,
+      "room": "M4-0-021"
+    },
+    {
+      "course": "AHUL261 Introduction to Psychology [Tutorial Y3 EEN-B]",
+      "day": "Tuesday",
+      "hour": 19,
+      "room": "M2-2-007"
+    },
+    {
+      "course": "AMTL2006 Introduction to Probability Theory and Stochastic Processes [Lecture]",
+      "day": "Tuesday",
+      "hour": 19,
+      "room": "M2-2-009"
+    },
+    {
+      "course": "AMTL1001 Calculus [Lecture]",
+      "day": "Tuesday",
+      "hour": 19,
+      "room": "M4-0-005"
+    },
+    {
+      "course": "ACOD310 Mini Project [Activity]",
+      "day": "Tuesday",
+      "hour": 19,
+      "room": "M4-0-021"
+    },
+    {
+      "course": "AENP225 Electrical Energy Laboratory [Lab Y3 EEN-A]",
+      "day": "Wednesday",
+      "hour": 8,
+      "room": "M3-1-004"
+    },
+    {
+      "course": "AHSL2675 Environment, Development and Society [Lecture]",
+      "day": "Wednesday",
+      "hour": 8,
+      "room": "M4-0-005"
+    },
+    {
+      "course": "ACHL1002 Material and Energy Balances [Lecture]",
+      "day": "Wednesday",
+      "hour": 9,
+      "room": "M2-2-015"
+    },
+    {
+      "course": "ACOL333 Principles of Artificial Intelligence [Lab Y3 CSE-A]",
+      "day": "Wednesday",
+      "hour": 9,
+      "room": "M3-1-014"
+    },
+    {
+      "course": "ACOL2015 Digital Logic and System Design [Lecture]",
+      "day": "Wednesday",
+      "hour": 9,
+      "room": "M4-0-011"
+    },
+    {
+      "course": "AMLL1001 Introduction to Material Science and Engineering [Lecture]",
+      "day": "Wednesday",
+      "hour": 10,
+      "room": "M2-2-009"
+    },
+    {
+      "course": "ACHL2002 Chemical Engineering Thermodynamics [Lecture]",
+      "day": "Wednesday",
+      "hour": 10,
+      "room": "M2-2-015"
+    },
+    {
+      "course": "ASBL100 Introductory Biology for Engineers [Lecture]",
+      "day": "Wednesday",
+      "hour": 11,
+      "room": "M2-2-009"
+    },
+    {
+      "course": "ACOL2010 Data Science [Lecture]",
       "day": "Wednesday",
       "hour": 11,
       "room": "M2-2-015"
@@ -2975,358 +2944,346 @@
       "room": "M4-0-005"
     },
     {
-      "course": "AHUL261 Introduction to Psychology [Lecture]",
-      "day": "Wednesday",
-      "hour": 11,
-      "room": "M4-0-019"
-    },
-    {
-      "course": "ACHL2002 Chemical Engineering Thermodynamics [Lecture]",
-      "day": "Wednesday",
-      "hour": 11,
-      "room": "M4-0-021"
-    },
-    {
       "course": "ACOL331 Operating System [Lecture]",
       "day": "Wednesday",
-      "hour": 14,
-      "room": "M2-2-015"
+      "hour": 11,
+      "room": "M4-1-017"
     },
     {
-      "course": "AENP225 Electrical Energy Laboratory [Lab Y3 EEN-A]",
+      "course": "AMTL2006 Introduction to Probability Theory and Stochastic Processes [Tutorial Y2 CSE-B]",
       "day": "Wednesday",
       "hour": 14,
-      "room": "M3-1-029"
+      "room": "M2-2-007"
     },
     {
-      "course": "AHSL2675 Environment, Development and Society [Lecture]",
+      "course": "AESL2020 Programming with Data Structures [Lecture]",
       "day": "Wednesday",
       "hour": 14,
-      "room": "M4-0-005"
+      "room": "M2-2-009"
     },
     {
-      "course": "ACML1002 The Art and Science of Building Molecules and Materials (Y2) [Tutorial Y2 EEN-B]",
+      "course": "AENP200 Energy Technology Lab [Lab Y3 EEN-B]",
+      "day": "Wednesday",
+      "hour": 14,
+      "room": "M3-1-031"
+    },
+    {
+      "course": "AELL1000 Introduction to Electrical Engineering [Lecture]",
+      "day": "Wednesday",
+      "hour": 14,
+      "room": "M4-0-017"
+    },
+    {
+      "course": "AHUL256 Critical Thinking [Tutorial Y3 CSE-A]",
+      "day": "Wednesday",
+      "hour": 14,
+      "room": "M4-1-011"
+    },
+    {
+      "course": "AELL1000 Introduction to Electrical Engineering (Y2) [Tutorial Y2 CSE-B]",
       "day": "Wednesday",
       "hour": 15,
-      "room": "M2-2-015"
+      "room": "M2-2-007"
     },
     {
-      "course": "ASBP1100 Experimental Biology for Engineers [Lab Y2 CHE-B]",
+      "course": "AMLL1001 Introduction to Material Science and Engineering [Lab Y2 CSE-A]",
       "day": "Wednesday",
       "hour": 15,
-      "room": "M3-0-022"
+      "room": "M3-0-004"
     },
     {
-      "course": "ACOL331 Operating System [Lab Y3 CSE-A]",
+      "course": "ACOL331 Operating System [Lab Y3 CSE-B]",
       "day": "Wednesday",
       "hour": 15,
       "room": "M3-1-009"
     },
     {
-      "course": "ACOL2015 Digital Logic and System Design [Lecture]",
+      "course": "AMTL1001 Calculus [Lecture]",
       "day": "Wednesday",
       "hour": 15,
-      "room": "M4-0-017"
+      "room": "M4-0-005"
     },
     {
-      "course": "AELL1000 Introduction to Electrical Engineering [Tutorial Y1 CHE-B]",
+      "course": "AMTL2008 Introduction to Probability and Statistics [Lecture]",
       "day": "Wednesday",
-      "hour": 15,
-      "room": "M4-1-011"
+      "hour": 16,
+      "room": "M2-2-009"
+    },
+    {
+      "course": "APYL1001 Introduction to Electrodynamics [Lecture]",
+      "day": "Wednesday",
+      "hour": 16,
+      "room": "M2-2-015"
+    },
+    {
+      "course": "AESL2061 Electrical Machines [Lecture]",
+      "day": "Wednesday",
+      "hour": 16,
+      "room": "M2-2-031"
     },
     {
       "course": "AMLL1001 Introduction to Material Science and Engineering [Lab Y2 CSE-B]",
       "day": "Wednesday",
       "hour": 16,
-      "room": "M3-1-031"
-    },
-    {
-      "course": "ACOL351 Analysis and Design of Algorithms [Tutorial Y3 CSE-B]",
-      "day": "Wednesday",
-      "hour": 16,
-      "room": "M4-0-011"
-    },
-    {
-      "course": "ACOL1000 Introduction to Programming [Lab Y1 CHE-A]",
-      "day": "Wednesday",
-      "hour": 16,
-      "room": "M4-0-018"
-    },
-    {
-      "course": "APYL1001 Introduction to Electrodynamics [Lecture]",
-      "day": "Wednesday",
-      "hour": 16,
-      "room": "M4-1-011"
-    },
-    {
-      "course": "AMTL1001 Calculus [Tutorial Y1 CSE-A]",
-      "day": "Wednesday",
-      "hour": 17,
-      "room": "M2-2-007"
-    },
-    {
-      "course": "AELL1000 Introduction to Electrical Engineering (Y2) [Tutorial Y2 CSE-A]",
-      "day": "Wednesday",
-      "hour": 17,
-      "room": "M4-0-006"
-    },
-    {
-      "course": "AENL226 Power Electronics and Power Systems [Lecture]",
-      "day": "Wednesday",
-      "hour": 17,
-      "room": "M4-0-019"
-    },
-    {
-      "course": "ACML1002 The Art and Science of Building Molecules and Materials (Y2) [Lecture]",
-      "day": "Wednesday",
-      "hour": 18,
-      "room": "M2-2-015"
-    },
-    {
-      "course": "AENP200 Energy Technology Lab [Lab Y3 EEN-B]",
-      "day": "Wednesday",
-      "hour": 18,
-      "room": "M3-0-004"
-    },
-    {
-      "course": "ACOL1101 Programming with Data Structures [Lab Y2 CSE-A]",
-      "day": "Wednesday",
-      "hour": 18,
       "room": "M3-1-014"
+    },
+    {
+      "course": "AENL228 Measurement and Instrumentation for Energy Systems [Lecture]",
+      "day": "Wednesday",
+      "hour": 17,
+      "room": "M2-2-031"
+    },
+    {
+      "course": "AMLL1001 Introduction to Material Science and Engineering [Lab Y2 EEN-B]",
+      "day": "Wednesday",
+      "hour": 17,
+      "room": "M3-1-031"
     },
     {
       "course": "ACOL1000 Introduction to Programming [Lecture]",
       "day": "Wednesday",
-      "hour": 18,
+      "hour": 17,
       "room": "M4-0-005"
     },
     {
-      "course": "AELL1000 Introduction to Electrical Engineering (Y2) [Tutorial Y2 CSE-B]",
+      "course": "ASBP1100 Experimental Biology for Engineers [Lab Y2 CHE-B]",
+      "day": "Wednesday",
+      "hour": 17,
+      "room": "M4-0-018"
+    },
+    {
+      "course": "AMTL2008 Introduction to Probability and Statistics [Tutorial Y2 CHE-A]",
+      "day": "Wednesday",
+      "hour": 17,
+      "room": "M4-0-019"
+    },
+    {
+      "course": "ACML1002 The Art and Science of Building Molecules and Materials (Y2) [Tutorial Y2 EEN-A]",
+      "day": "Wednesday",
+      "hour": 17,
+      "room": "M4-0-021"
+    },
+    {
+      "course": "AELL1000 Introduction to Electrical Engineering (Y2) [Lecture]",
+      "day": "Wednesday",
+      "hour": 18,
+      "room": "M2-2-007"
+    },
+    {
+      "course": "ACOL351 Analysis and Design of Algorithms [Tutorial Y3 CSE-A]",
+      "day": "Wednesday",
+      "hour": 18,
+      "room": "M2-2-009"
+    },
+    {
+      "course": "AENL226 Power Electronics and Power Systems [Lecture]",
+      "day": "Wednesday",
+      "hour": 18,
+      "room": "M2-2-015"
+    },
+    {
+      "course": "ACHL2002 Chemical Engineering Thermodynamics [Tutorial Y2 CHE-A]",
       "day": "Wednesday",
       "hour": 18,
       "room": "M4-1-017"
     },
     {
-      "course": "ACHL1002 Material and Energy Balances [Lecture]",
+      "course": "AGRL130 Innovation, Entrepreneurship, and Sustainability [Lecture]",
+      "day": "Wednesday",
+      "hour": 19,
+      "room": "M2-2-007"
+    },
+    {
+      "course": "AMEL1140 Thermodynamics [Lecture]",
       "day": "Wednesday",
       "hour": 19,
       "room": "M2-2-009"
     },
     {
-      "course": "ACML1002 The Art and Science of Building Molecules and Materials [Tutorial Y1 CSE-B]",
-      "day": "Wednesday",
-      "hour": 19,
-      "room": "M2-2-015"
-    },
-    {
-      "course": "ACML1002 The Art and Science of Building Molecules and Materials (Y2) [Tutorial Y2 EEN-A]",
-      "day": "Wednesday",
-      "hour": 19,
-      "room": "M4-0-011"
-    },
-    {
-      "course": "ACML1002 The Art and Science of Building Molecules and Materials [Tutorial Y1 CHE-B]",
-      "day": "Wednesday",
-      "hour": 19,
-      "room": "M4-0-017"
-    },
-    {
-      "course": "ACOL351 Analysis and Design of Algorithms [Lecture]",
-      "day": "Wednesday",
-      "hour": 20,
-      "room": "M4-0-006"
-    },
-    {
-      "course": "AMLL1001 Introduction to Material Science and Engineering [Lecture]",
-      "day": "Wednesday",
-      "hour": 20,
-      "room": "M4-0-019"
-    },
-    {
-      "course": "AELL1000 Introduction to Electrical Engineering [Lab Y1 CHE-A]",
+      "course": "ACHL2001 Numerical Analysis for Chemical Engineers [Lab Y2 CHE-B]",
       "day": "Thursday",
       "hour": 8,
-      "room": "M3-0-004"
+      "room": "M3-1-004"
     },
     {
-      "course": "ACMP1000 Chemistry Laboratory [Lab Y1 ELE-A]",
+      "course": "ACMP1000 Chemistry Laboratory [Lab Y1 CHE-B]",
       "day": "Thursday",
       "hour": 8,
-      "room": "M3-1-029"
+      "room": "M3-1-009"
     },
     {
-      "course": "ACOL2010 Data Science [Lecture]",
+      "course": "AENL228 Measurement and Instrumentation for Energy Systems [Lab Y3 EEN-B]",
       "day": "Thursday",
       "hour": 8,
-      "room": "M4-0-011"
+      "room": "M3-1-031"
     },
     {
-      "course": "ACOL333 Principles of Artificial Intelligence [Lab Y3 CSE-B]",
+      "course": "ACOL2010 Data Science [Lab Y2 CSE-A]",
       "day": "Thursday",
       "hour": 8,
       "room": "M4-0-018"
     },
     {
-      "course": "ASBL100 Introductory Biology for Engineers [Lecture]",
+      "course": "AHUL261 Introduction to Psychology [Tutorial Y3 CSE-A]",
       "day": "Thursday",
       "hour": 8,
       "room": "M4-1-011"
     },
     {
-      "course": "AESL2060 Circuit Analysis and Control Systems [Lecture]",
+      "course": "AMTL1001 Calculus [Tutorial Y1 ELE-B]",
       "day": "Thursday",
-      "hour": 9,
-      "room": "M2-2-009"
-    },
-    {
-      "course": "AMTL2006 Introduction to Probability Theory and Stochastic Processes [Lecture]",
-      "day": "Thursday",
-      "hour": 9,
-      "room": "M4-1-011"
-    },
-    {
-      "course": "AHUL256 Critical Thinking [Tutorial Y3 EEN-B]",
-      "day": "Thursday",
-      "hour": 9,
+      "hour": 8,
       "room": "M4-1-017"
     },
     {
-      "course": "AESL2061 Electrical Machines [Lecture]",
+      "course": "ACOL333 Principles of Artificial Intelligence [Lecture]",
       "day": "Thursday",
-      "hour": 10,
-      "room": "M2-2-009"
+      "hour": 9,
+      "room": "M2-2-015"
     },
     {
-      "course": "AELL1000 Introduction to Electrical Engineering [Lab Y1 CHE-B]",
+      "course": "ACML1002 The Art and Science of Building Molecules and Materials (Y2) [Lecture]",
       "day": "Thursday",
-      "hour": 10,
-      "room": "M3-0-022"
-    },
-    {
-      "course": "ACOL2015 Digital Logic and System Design [Lab Y2 CSE-A]",
-      "day": "Thursday",
-      "hour": 10,
-      "room": "M3-1-004"
-    },
-    {
-      "course": "ACOL1000 Introduction to Programming [Lab Y1 ELE-B]",
-      "day": "Thursday",
-      "hour": 10,
-      "room": "M3-1-014"
-    },
-    {
-      "course": "AGRL130 Innovation, Entrepreneurship, and Sustainability [Lecture]",
-      "day": "Thursday",
-      "hour": 10,
-      "room": "M4-0-006"
+      "hour": 9,
+      "room": "M4-1-017"
     },
     {
       "course": "ACHL1000 Introduction to Chemical Engineering [Lecture]",
       "day": "Thursday",
       "hour": 10,
+      "room": "M2-2-007"
+    },
+    {
+      "course": "ACML1001 Structural Insights into atoms and molecules [Lecture]",
+      "day": "Thursday",
+      "hour": 10,
+      "room": "M4-0-005"
+    },
+    {
+      "course": "AMEL1140 Thermodynamics [Lecture]",
+      "day": "Thursday",
+      "hour": 10,
       "room": "M4-0-021"
     },
     {
-      "course": "AESL2020 Programming with Data Structures [Lecture]",
+      "course": "AHUL261 Introduction to Psychology [Lecture]",
+      "day": "Thursday",
+      "hour": 10,
+      "room": "M4-1-017"
+    },
+    {
+      "course": "ACOL351 Analysis and Design of Algorithms [Lecture]",
+      "day": "Thursday",
+      "hour": 11,
+      "room": "M2-2-015"
+    },
+    {
+      "course": "ACOL2015 Digital Logic and System Design [Lecture]",
+      "day": "Thursday",
+      "hour": 11,
+      "room": "M2-2-031"
+    },
+    {
+      "course": "APYL1001 Introduction to Electrodynamics [Tutorial Y1 ELE-A]",
       "day": "Thursday",
       "hour": 11,
       "room": "M4-0-011"
     },
     {
-      "course": "ACML1001 Structural Insights into atoms and molecules [Tutorial Y1 EEN-B]",
+      "course": "AESL2060 Circuit Analysis and Control Systems [Lecture]",
       "day": "Thursday",
       "hour": 11,
-      "room": "M4-0-017"
+      "room": "M4-0-019"
     },
     {
-      "course": "ASBL1100 Biology for Engineers: Microbes in health and disease [Lecture]",
+      "course": "AMTL1001 Calculus [Tutorial Y1 EEN-B]",
+      "day": "Thursday",
+      "hour": 11,
+      "room": "M4-1-011"
+    },
+    {
+      "course": "AENL228 Measurement and Instrumentation for Energy Systems [Lecture]",
       "day": "Thursday",
       "hour": 11,
       "room": "M4-1-017"
     },
     {
-      "course": "ACOL2010 Data Science [Lab Y2 CSE-B]",
+      "course": "ACOL1000 Introduction to Programming [Lab Y1 CSE-B]",
       "day": "Thursday",
       "hour": 14,
       "room": "M3-1-009"
     },
     {
-      "course": "ACOL1000 Introduction to Programming [Lecture]",
+      "course": "ACMP1000 Chemistry Laboratory [Lab Y1 EEN-A]",
+      "day": "Thursday",
+      "hour": 14,
+      "room": "M3-1-029"
+    },
+    {
+      "course": "ACMP1000 Chemistry Laboratory [Lab Y1 CSE-A]",
+      "day": "Thursday",
+      "hour": 14,
+      "room": "M3-1-031"
+    },
+    {
+      "course": "AHSL2062 Social Psychological Approaches to Health & Wellbeing [Lecture]",
       "day": "Thursday",
       "hour": 14,
       "room": "M4-0-005"
     },
     {
-      "course": "AENP225 Electrical Energy Laboratory [Lab Y3 EEN-B]",
+      "course": "AGRL130 Innovation, Entrepreneurship, and Sustainability [Lecture]",
       "day": "Thursday",
       "hour": 14,
-      "room": "M4-0-018"
+      "room": "M4-0-021"
     },
     {
-      "course": "AHUL256 Critical Thinking [Tutorial Y3 EEN-A]",
+      "course": "AMLL1001 Introduction to Material Science and Engineering [Lecture]",
       "day": "Thursday",
       "hour": 15,
-      "room": "M2-2-015"
+      "room": "M2-2-031"
     },
     {
-      "course": "ACMP1000 Chemistry Laboratory [Lab Y1 EEN-A]",
+      "course": "ACMP1000 Chemistry Laboratory [Lab Y1 CHE-A]",
       "day": "Thursday",
       "hour": 15,
-      "room": "M3-1-029"
+      "room": "M3-0-022"
     },
     {
-      "course": "ACHL2001 Numerical Analysis for Chemical Engineers [Lecture]",
+      "course": "AHUL261 Introduction to Psychology [Tutorial Y3 EEN-A]",
       "day": "Thursday",
       "hour": 15,
       "room": "M4-0-021"
     },
     {
-      "course": "ACOL333 Principles of Artificial Intelligence [Lecture]",
+      "course": "AMEL1140 Thermodynamics [Lab Y2 CSE-A]",
       "day": "Thursday",
       "hour": 16,
-      "room": "M2-2-015"
+      "room": "M3-0-004"
     },
     {
-      "course": "ACMP1000 Chemistry Laboratory [Lab Y1 CSE-A]",
+      "course": "ACHL2001 Numerical Analysis for Chemical Engineers [Lab Y2 CHE-A]",
       "day": "Thursday",
       "hour": 16,
       "room": "M3-1-004"
     },
     {
+      "course": "AMEL1140 Thermodynamics [Lab Y2 CSE-B]",
+      "day": "Thursday",
+      "hour": 16,
+      "room": "M3-1-014"
+    },
+    {
       "course": "AELL1000 Introduction to Electrical Engineering [Lab Y1 EEN-B]",
       "day": "Thursday",
       "hour": 16,
-      "room": "M3-1-009"
-    },
-    {
-      "course": "AHSL2062 Social Psychological Approaches to Health & Wellbeing [Lecture]",
-      "day": "Thursday",
-      "hour": 16,
-      "room": "M4-0-005"
-    },
-    {
-      "course": "AMTL1001 Calculus [Tutorial Y1 CHE-B]",
-      "day": "Thursday",
-      "hour": 16,
-      "room": "M4-0-011"
-    },
-    {
-      "course": "ACMP1000 Chemistry Laboratory [Lab Y1 CSE-B]",
-      "day": "Thursday",
-      "hour": 17,
-      "room": "M3-0-004"
-    },
-    {
-      "course": "AHSL2675 Environment, Development and Society [Lecture]",
-      "day": "Thursday",
-      "hour": 17,
-      "room": "M4-0-005"
-    },
-    {
-      "course": "AENP200 Energy Technology Lab [Lab Y3 EEN-A]",
-      "day": "Thursday",
-      "hour": 17,
       "room": "M4-0-018"
+    },
+    {
+      "course": "ASBL100 Introductory Biology for Engineers [Lecture]",
+      "day": "Thursday",
+      "hour": 16,
+      "room": "M4-1-011"
     },
     {
       "course": "ACOD310 Mini Project [Activity]",
@@ -3335,223 +3292,265 @@
       "room": "M4-0-021"
     },
     {
-      "course": "AMTL1001 Calculus [Tutorial Y1 CHE-A]",
-      "day": "Thursday",
-      "hour": 17,
-      "room": "M4-1-011"
-    },
-    {
-      "course": "ACOL331 Operating System [Lecture]",
+      "course": "AMLL1001 Introduction to Material Science and Engineering [Lab Y2 EEN-A]",
       "day": "Thursday",
       "hour": 18,
-      "room": "M2-2-009"
+      "room": "M3-0-004"
     },
     {
-      "course": "AMEL1140 Thermodynamics [Lecture]",
+      "course": "AMTL2006 Introduction to Probability Theory and Stochastic Processes [Lecture]",
       "day": "Thursday",
       "hour": 18,
-      "room": "M4-0-011"
-    },
-    {
-      "course": "AMTL2008 Introduction to Probability and Statistics [Lecture]",
-      "day": "Thursday",
-      "hour": 18,
-      "room": "M4-1-011"
-    },
-    {
-      "course": "ACOL2015 Digital Logic and System Design [Lecture]",
-      "day": "Thursday",
-      "hour": 19,
-      "room": "M2-2-031"
-    },
-    {
-      "course": "ACOL333 Principles of Artificial Intelligence [Lab Y3 CSE-A]",
-      "day": "Thursday",
-      "hour": 19,
-      "room": "M3-1-031"
-    },
-    {
-      "course": "AMTL1001 Calculus [Tutorial Y1 ELE-B]",
-      "day": "Thursday",
-      "hour": 20,
-      "room": "M2-2-009"
-    },
-    {
-      "course": "ACOL1101 Programming with Data Structures [Lecture]",
-      "day": "Thursday",
-      "hour": 20,
-      "room": "M2-2-015"
-    },
-    {
-      "course": "AENL226 Power Electronics and Power Systems [Lecture]",
-      "day": "Thursday",
-      "hour": 20,
       "room": "M4-0-006"
     },
     {
-      "course": "AELL1000 Introduction to Electrical Engineering [Lecture]",
+      "course": "AHUL256 Critical Thinking [Lecture]",
       "day": "Thursday",
-      "hour": 20,
+      "hour": 18,
+      "room": "M4-0-017"
+    },
+    {
+      "course": "APYL1001 Introduction to Electrodynamics [Lecture]",
+      "day": "Thursday",
+      "hour": 18,
       "room": "M4-1-017"
     },
     {
-      "course": "AMEL1140 Thermodynamics [Lab Y2 EEN-A]",
+      "course": "ACOL2010 Data Science [Lecture]",
+      "day": "Thursday",
+      "hour": 19,
+      "room": "M2-2-015"
+    },
+    {
+      "course": "AMTL1001 Calculus [Lecture]",
+      "day": "Thursday",
+      "hour": 19,
+      "room": "M4-0-005"
+    },
+    {
+      "course": "ACHL2001 Numerical Analysis for Chemical Engineers [Lecture]",
+      "day": "Thursday",
+      "hour": 19,
+      "room": "M4-0-011"
+    },
+    {
+      "course": "AELL1000 Introduction to Electrical Engineering [Tutorial Y1 CHE-A]",
+      "day": "Friday",
+      "hour": 8,
+      "room": "M2-2-015"
+    },
+    {
+      "course": "AELL1000 Introduction to Electrical Engineering [Lab Y1 CHE-B]",
       "day": "Friday",
       "hour": 8,
       "room": "M3-0-004"
     },
     {
-      "course": "AMLL1001 Introduction to Material Science and Engineering [Lab Y2 EEN-B]",
+      "course": "ACOL331 Operating System [Lab Y3 CSE-A]",
       "day": "Friday",
       "hour": 8,
       "room": "M3-0-022"
     },
     {
-      "course": "ACHL2001 Numerical Analysis for Chemical Engineers [Lab Y2 CHE-B]",
+      "course": "ACOL1000 Introduction to Programming [Lab Y1 CSE-A]",
       "day": "Friday",
       "hour": 8,
       "room": "M3-1-004"
     },
     {
-      "course": "ACOL1000 Introduction to Programming [Lecture]",
+      "course": "ACOL1000 Introduction to Programming [Lab Y1 ELE-B]",
+      "day": "Friday",
+      "hour": 8,
+      "room": "M3-1-014"
+    },
+    {
+      "course": "ACMP1000 Chemistry Laboratory [Lab Y1 ELE-A]",
+      "day": "Friday",
+      "hour": 8,
+      "room": "M3-1-029"
+    },
+    {
+      "course": "AENL228 Measurement and Instrumentation for Energy Systems [Lab Y3 EEN-A]",
+      "day": "Friday",
+      "hour": 8,
+      "room": "M3-1-031"
+    },
+    {
+      "course": "AHSL2062 Social Psychological Approaches to Health & Wellbeing [Lecture]",
       "day": "Friday",
       "hour": 8,
       "room": "M4-0-005"
     },
     {
-      "course": "AHUL261 Introduction to Psychology [Lecture]",
+      "course": "AHUL256 Critical Thinking [Tutorial Y3 EEN-B]",
       "day": "Friday",
       "hour": 8,
       "room": "M4-0-011"
     },
     {
-      "course": "AMTL2008 Introduction to Probability and Statistics [Tutorial Y2 CHE-A]",
+      "course": "ACML1002 The Art and Science of Building Molecules and Materials [Tutorial Y1 CSE-B]",
       "day": "Friday",
       "hour": 8,
       "room": "M4-0-017"
     },
     {
-      "course": "AMTL2006 Introduction to Probability Theory and Stochastic Processes [Lecture]",
+      "course": "ACML1001 Structural Insights into atoms and molecules [Tutorial Y1 EEN-B]",
+      "day": "Friday",
+      "hour": 8,
+      "room": "M4-0-019"
+    },
+    {
+      "course": "AELL1000 Introduction to Electrical Engineering [Tutorial Y1 EEN-A]",
+      "day": "Friday",
+      "hour": 8,
+      "room": "M4-0-021"
+    },
+    {
+      "course": "ACOL351 Analysis and Design of Algorithms [Tutorial Y3 CSE-B]",
       "day": "Friday",
       "hour": 8,
       "room": "M4-1-017"
     },
     {
-      "course": "ACHL2002 Chemical Engineering Thermodynamics [Tutorial Y2 CHE-A]",
+      "course": "AENL226 Power Electronics and Power Systems [Tutorial Y3 EEN-B]",
       "day": "Friday",
       "hour": 9,
       "room": "M2-2-007"
     },
     {
-      "course": "APYL1001 Introduction to Electrodynamics [Tutorial Y1 ELE-B]",
+      "course": "ASBL1100 Biology for Engineers: Microbes in health and disease [Lecture]",
       "day": "Friday",
       "hour": 9,
       "room": "M2-2-009"
     },
     {
-      "course": "ACML1001 Structural Insights into atoms and molecules [Tutorial Y1 EEN-A]",
+      "course": "AESL2060 Circuit Analysis and Control Systems [Lecture]",
       "day": "Friday",
       "hour": 9,
       "room": "M2-2-015"
     },
     {
-      "course": "AELL1000 Introduction to Electrical Engineering (Y2) [Lab Y2 CSE-A]",
+      "course": "ACOL1000 Introduction to Programming [Lab Y1 EEN-B]",
       "day": "Friday",
       "hour": 9,
       "room": "M3-1-009"
     },
     {
-      "course": "AMEL1140 Thermodynamics [Lab Y2 CSE-B]",
-      "day": "Friday",
-      "hour": 9,
-      "room": "M3-1-014"
-    },
-    {
-      "course": "AENL228 Measurement and Instrumentation for Energy Systems [Lab Y3 EEN-A]",
-      "day": "Friday",
-      "hour": 9,
-      "room": "M3-1-029"
-    },
-    {
-      "course": "AENL228 Measurement and Instrumentation for Energy Systems [Lab Y3 EEN-B]",
-      "day": "Friday",
-      "hour": 9,
-      "room": "M3-1-031"
-    },
-    {
-      "course": "ACOL351 Analysis and Design of Algorithms [Lecture]",
-      "day": "Friday",
-      "hour": 9,
-      "room": "M4-0-006"
-    },
-    {
-      "course": "AELL1000 Introduction to Electrical Engineering [Tutorial Y1 EEN-B]",
+      "course": "APYL1001 Introduction to Electrodynamics [Tutorial Y1 CSE-B]",
       "day": "Friday",
       "hour": 9,
       "room": "M4-0-011"
     },
     {
-      "course": "ACML1002 The Art and Science of Building Molecules and Materials [Lecture]",
+      "course": "ACOL1000 Introduction to Programming [Lab Y1 EEN-A]",
+      "day": "Friday",
+      "hour": 9,
+      "room": "M4-0-018"
+    },
+    {
+      "course": "AHUL256 Critical Thinking [Tutorial Y3 CSE-B]",
+      "day": "Friday",
+      "hour": 9,
+      "room": "M4-0-019"
+    },
+    {
+      "course": "ACML1002 The Art and Science of Building Molecules and Materials [Tutorial Y1 CHE-A]",
+      "day": "Friday",
+      "hour": 9,
+      "room": "M4-0-021"
+    },
+    {
+      "course": "ACOL1101 Programming with Data Structures [Lecture]",
       "day": "Friday",
       "hour": 9,
       "room": "M4-1-011"
     },
     {
-      "course": "APYL1001 Introduction to Electrodynamics [Tutorial Y1 ELE-A]",
-      "day": "Friday",
-      "hour": 9,
-      "room": "M4-1-017"
-    },
-    {
-      "course": "AESL2061 Electrical Machines [Lecture]",
+      "course": "ACOL1101 Programming with Data Structures [Lab Y2 CSE-A]",
       "day": "Friday",
       "hour": 10,
-      "room": "M2-2-007"
+      "room": "M3-0-004"
     },
     {
-      "course": "ACHL1002 Material and Energy Balances [Tutorial Y2 CHE-B]",
-      "day": "Friday",
-      "hour": 10,
-      "room": "M2-2-015"
-    },
-    {
-      "course": "ASBP1100 Experimental Biology for Engineers [Lab Y2 CHE-A]",
+      "course": "ASBL100 Introductory Biology for Engineers [Lab Y3 EEN-B]",
       "day": "Friday",
       "hour": 10,
       "room": "M3-1-004"
     },
     {
-      "course": "AMTL1001 Calculus [Lecture]",
+      "course": "ACOL333 Principles of Artificial Intelligence [Lab Y3 CSE-B]",
       "day": "Friday",
       "hour": 10,
-      "room": "M4-0-005"
+      "room": "M3-1-014"
     },
     {
-      "course": "ACOL333 Principles of Artificial Intelligence [Lecture]",
+      "course": "ACOL2010 Data Science [Lab Y2 CSE-B]",
       "day": "Friday",
       "hour": 10,
-      "room": "M4-0-021"
+      "room": "M3-1-031"
     },
     {
-      "course": "ACHL2002 Chemical Engineering Thermodynamics [Tutorial Y2 CHE-B]",
+      "course": "AHUL256 Critical Thinking [Tutorial Y3 EEN-A]",
+      "day": "Friday",
+      "hour": 10,
+      "room": "M4-0-006"
+    },
+    {
+      "course": "ACHL2001 Numerical Analysis for Chemical Engineers [Lecture]",
+      "day": "Friday",
+      "hour": 10,
+      "room": "M4-0-011"
+    },
+    {
+      "course": "ACML1002 The Art and Science of Building Molecules and Materials [Lecture]",
+      "day": "Friday",
+      "hour": 10,
+      "room": "M4-0-017"
+    },
+    {
+      "course": "AESL2061 Electrical Machines [Lecture]",
+      "day": "Friday",
+      "hour": 10,
+      "room": "M4-1-017"
+    },
+    {
+      "course": "AMTL2008 Introduction to Probability and Statistics [Lecture]",
       "day": "Friday",
       "hour": 11,
       "room": "M2-2-007"
     },
     {
-      "course": "ADAN1100 Life Skills 1 [Activity]",
+      "course": "ACML1001 Structural Insights into atoms and molecules [Tutorial Y1 CSE-B]",
       "day": "Friday",
       "hour": 11,
-      "room": "M4-0-005"
+      "room": "M2-2-009"
     },
     {
-      "course": "AMLL1001 Introduction to Material Science and Engineering [Lecture]",
+      "course": "AESL2020 Programming with Data Structures [Lecture]",
       "day": "Friday",
       "hour": 11,
-      "room": "M4-0-006"
+      "room": "M2-2-015"
     },
     {
-      "course": "AHUL256 Critical Thinking [Lecture]",
+      "course": "ACML1001 Structural Insights into atoms and molecules [Tutorial Y1 ELE-B]",
+      "day": "Friday",
+      "hour": 11,
+      "room": "M2-2-031"
+    },
+    {
+      "course": "AENL226 Power Electronics and Power Systems [Tutorial Y3 EEN-A]",
+      "day": "Friday",
+      "hour": 11,
+      "room": "M4-0-019"
+    },
+    {
+      "course": "AELL1000 Introduction to Electrical Engineering [Lecture]",
+      "day": "Friday",
+      "hour": 11,
+      "room": "M4-0-021"
+    },
+    {
+      "course": "AMTL1001 Calculus [Tutorial Y1 CSE-A]",
       "day": "Friday",
       "hour": 11,
       "room": "M4-1-011"

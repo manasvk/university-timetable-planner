@@ -10,7 +10,9 @@ Open a terminal in this folder and run:
 python desktop.py
 ```
 
-On Windows, you can also double-click `Launch_GUI.bat`. Excel import and export need one package: `python -m pip install -r requirements.txt`. Everything else uses the standard library. On Linux, install your distribution's Tkinter package if Python does not include it.
+On Windows, you can also double-click `Launch_GUI.bat`. Install `openpyxl` with `python -m pip install -r requirements.txt` to load the default Excel workbook and use Excel import and export. On Linux, install your distribution's Tkinter package if Python does not include it.
+
+The desktop app loads `btech_years_2_3_offerings.xlsx` on startup. It includes the Year 2 and Year 3 offerings and their elective groups. Use **File → Load default offerings** to reload it.
 
 To run the command-line scheduler and tests:
 
@@ -34,6 +36,7 @@ Enter branch sizes, classroom capacities and unique courses with weekly hours an
 | L, T, P | Weekly lecture, tutorial and practical hours **per group** in half-hour increments. Zero skips that activity |
 | No. of students | Added up across programmes for shared courses |
 | Course type | `Elective` marks the course as an elective for the programme on that row. Blank is treated as required |
+| Elective group | Optional name for courses that are alternatives for this programme and semester. Use the same name on each alternative’s row. A name can be entered with `Elective` or with a blank Course type |
 | Lecture groups | Total lecture sections across the shared offering. Blank gives one shared lecture section. Use the same count if you fill several rows for the offering |
 | Tutorial groups per programme | Number of tutorial sections for the programme and semester on that row. Fill every row of the offering to set tutorial groups explicitly |
 | Practical groups per programme | Number of lab sections for the programme and semester on that row. Fill every row of the offering to set practical groups explicitly |
@@ -46,7 +49,7 @@ Enter branch sizes, classroom capacities and unique courses with weekly hours an
 
 For example, with L–T–P of 3–1–2 and lecture, tutorial and practical group counts of 1, 2 and 3, the app schedules one lecture section with three hours per week, two tutorial sections with one hour each, and three lab sections with two hours each. Lectures and tutorials normally use one-hour meetings. A practical of up to four hours normally stays in one block. The scheduler assumes groups occupy consecutive parts of the roll list and checks for clashes even when the sections for different activities divide the cohort differently. Courses with no faculty listed are scheduled without a faculty check, and the import says which.
 
-Two different offerings may overlap when both are marked elective for every cohort whose students would otherwise have a timetable clash. If either offering is required for any of those cohorts, the overlap is blocked. Room bookings, faculty clashes, and any explicitly supplied student IDs are checked as usual. In **Configure → Courses**, the **Elective cohorts** column lists the imported flags and accepts comma-separated cohort names.
+In **Configure → Courses**, select a course and click **Elective groups…**. Pick or type a group name separately for each cohort, or choose **(Required)**. This applies to the course’s lecture, tutorial and lab rows. Two offerings can overlap only if they are alternatives in the same group for every student cohort that would otherwise clash. For example, CSE and Energy can share a Thermodynamics lecture while CSE treats it as a General Engineering elective and Energy treats it as required. Room bookings, faculty clashes and student IDs can still block overlaps. For a cohort with no named groups, older elective flags keep their original behavior. Once a cohort has a named group, an elective without a group cannot overlap other courses for that cohort.
 
 Click **Semester** or **Programme** in the Courses table to sort. A shared course lists all its participating semesters and programmes in the same row. The cohort timetable export gives each semester and programme combination its own sheet.
 

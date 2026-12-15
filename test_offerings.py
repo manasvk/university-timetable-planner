@@ -121,6 +121,37 @@ class FacultyTests(unittest.TestCase):
         _, graph, _ = prepare(self.c)
         self.assertIn(second['name'], graph[first['name']])
 
+    def test_named_elective_groups_apply_to_each_cohort_in_shared_classes(self):
+        def course(name, cohorts, elective_groups):
+            return dict(name=name, branches=cohorts, elective_groups=elective_groups, hours=1)
+
+        config = dict(self.c, branches={'CSE': 20, 'Energy': 20}, courses=[
+            course('Thermodynamics [Lecture]', ['CSE', 'Energy'], {'CSE': 'Engineering'}),
+            course('Materials [Lecture]', ['CSE', 'Energy'], {'CSE': 'Engineering'}),
+            course('Electrical [Lecture]', ['CSE'], {'CSE': 'engineering'}),
+            course('Psychology [Lecture]', ['CSE', 'Energy'], {'CSE': 'Humanities', 'Energy': 'Humanities'}),
+            course('Environment [Lecture]', ['CSE', 'Energy'], {'CSE': 'Humanities', 'Energy': 'Humanities'}),
+        ], hours=[9, 10, 11])
+        _, graph, _ = prepare(config)
+        self.assertIn('Materials [Lecture]', graph['Thermodynamics [Lecture]'])
+        self.assertNotIn('Electrical [Lecture]', graph['Thermodynamics [Lecture]'])
+        self.assertIn('Psychology [Lecture]', graph['Electrical [Lecture]'])
+        self.assertNotIn('Environment [Lecture]', graph['Psychology [Lecture]'])
+        editor = ScheduleEditor(config)
+        editor.place('Thermodynamics [Lecture]', 'Monday', 9, 'A')
+        editor.place('Electrical [Lecture]', 'Monday', 9, 'B')
+        with self.assertRaisesRegex(ValueError, 'Student conflict for .*Energy'):
+            editor.place('Materials [Lecture]', 'Monday', 9, 'B')
+        result = solve(config, attempts=1)
+        self.assertEqual(result['status'], 'valid')
+        self.assertEqual(validate(config, result['schedule']), [])
+
+    def test_distinct_choice_groups_each_need_teaching_time(self):
+        self.c['courses'][0].update(elective_groups={'Y1': 'Engineering'}, faculty=[])
+        self.c['courses'][1].update(branches=['Y1'], elective_groups={'Y1': 'Humanities'}, faculty=[])
+        with self.assertRaisesRegex(ValueError, 'Too many hours'):
+            prepare(dict(self.c, hours=[9]))
+
 
 class ImportTests(unittest.TestCase):
     def setUp(self):
@@ -224,6 +255,16 @@ class ImportTests(unittest.TestCase):
             self.assertEqual(course['students'], 21)
             self.assertEqual(course['elective_cohorts'], ['S2 CHE'])
             self.assertEqual(set(course['branches']), {'S2 CHE', 'S4 EEN'})
+
+    def test_imported_elective_group_stays_with_its_programme(self):
+        rows = [row(CHE, 3, 'ABCL1001', (1, 1, 0), 20, '', 'Engineering'),
+                row(EEN, 3, 'ABCL1001', (1, 1, 0), 20, '', '')]
+        path = write_csv(self.folder, rows, extra=['Elective group'])
+        config, _ = build_config(path, BASE)
+        self.assertEqual(len(config['courses']), 2)
+        for course in config['courses']:
+            self.assertEqual(course['elective_groups'], {'S3 CHE': 'Engineering'})
+            self.assertEqual(course['branches'], ['S3 CHE', 'S3 EEN'])
 
     @unittest.skipUnless(HAS_EXCEL, 'openpyxl not installed')
     def test_parallel_electives_appear_together_in_the_cohort_export(self):

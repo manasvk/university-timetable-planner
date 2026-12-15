@@ -7,7 +7,7 @@ import queue
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog, font
-from scheduler import prepare, solve, validate, quality, DAYS, HOURS, num, span, teaching_time, faculty_key, faculty_names, display_hours
+from scheduler import prepare, solve, validate, quality, DAYS, HOURS, num, span, teaching_time, faculty_key, faculty_names, display_hours, teaching_hours, offering_name
 from editing import ScheduleEditor
 from offerings import build_config
 from exports import export_all, clock
@@ -497,7 +497,7 @@ class App(tk.Tk):
         ttk.Button(header, text='Import course offerings', command=self.import_offerings).pack(side='right', padx=8)
         self.menu_button(header, 'File', [
             ('Open configuration…', self.load_file), ('Save configuration…', self.save_file),
-            ('Load example', self.load_example), None,
+            ('Load default offerings', self.load_default_offerings), ('Load example', self.load_example), None,
             ('Open timetable…', self.open_schedule), ('Save timetable…', self.save_schedule),
         ]).pack(side='right')
 
@@ -518,9 +518,10 @@ class App(tk.Tk):
         self.courses = Editor(courses_page, [
             'Course', 'Branches (comma-separated)', 'Faculty (; separated)', 'Hours', 'Enrolment (optional)',
             'Student IDs (optional)', 'Duration', 'Room type', 'Groups (JSON)', 'Allowed rooms',
-            'Elective cohorts',
-        ], [285, 170, 155, 65, 80, 100, 75, 85, 130, 130, 145], height=8,
-            actions=[('Split into 2 × 90 min', self.split_course)], sortable=True,
+            'Elective cohorts', 'Elective groups (JSON)',
+        ], [285, 170, 155, 65, 80, 100, 75, 85, 130, 130, 145, 195], height=8,
+            actions=[('Split into 2 × 90 min', self.split_course), ('Elective groups…', self.edit_elective_groups)],
+            sortable=True,
             computed_columns=[('Semester', 90), ('Programme', 230)],
             compute_values=self.course_cohorts)
         self.courses.tree.configure(displaycolumns=('Course', 'Semester', 'Programme', 'Faculty (; separated)',
@@ -545,7 +546,7 @@ class App(tk.Tk):
             settings.columnconfigure(col, weight=1)
             ttk.Label(settings, text=label).grid(row=0, column=col, sticky='w', padx=6)
             ttk.Entry(settings, textvariable=var, width=10).grid(row=1, column=col, sticky='ew', padx=6)
-        ttk.Label(settings, text='Lunch 12–14 and Friday from noon are blocked.').grid(
+        ttk.Label(settings, text='Classes end by 20:00. Lunch 12–14 and Friday from noon are blocked.').grid(
             row=2, column=0, columnspan=3, sticky='w', padx=6, pady=(4, 0)
         )
         pair = ttk.Frame(inventory_page)
@@ -605,7 +606,8 @@ class App(tk.Tk):
         self.canvas.bind('<ButtonRelease-1>', self.release_grid)
         self.canvas.bind('<Escape>', self.cancel_drag)
         self.stats=ttk.Frame(self.tabs,padding=15); self.tabs.add(self.stats,text='Statistics'); self.stats_text=tk.Text(self.stats,font='TkFixedFont',bg=SURFACE,fg=INK,relief='flat',padx=18,pady=18,state='disabled'); self.stats_text.pack(fill='both',expand=True)
-        self.load_config(json.loads(Path(__file__).with_name('btech_university.json').read_text())); self.after(100,self.poll)
+        self.load_default_offerings()
+        self.after(100, self.poll)
 
     def configure_styles(self):
         style = ttk.Style(self)
@@ -658,14 +660,29 @@ class App(tk.Tk):
             (x['name'], ', '.join(x['branches']), '; '.join(x.get('faculty', [])), x['hours'],
              x.get('students', ''), ', '.join(map(str, x.get('student_ids', []))),
              x.get('duration', 1), x.get('room_type', 'classroom'), json.dumps(x.get('groups', {})),
-             ', '.join(x.get('allowed_rooms', [])), ', '.join(x.get('elective_cohorts', [])))
+             ', '.join(x.get('allowed_rooms', [])), ', '.join(x.get('elective_cohorts', [])),
+             json.dumps(x['elective_groups']) if x.get('elective_groups') else '')
             for x in c['courses']
         ])
         self.days.set(', '.join(c.get('days', DAYS)))
-        self.hours.set(', '.join(map(str, c.get('hours', HOURS))))
+        self.hours.set(', '.join(map(str, teaching_hours(c))))
         self.status.set('Configuration loaded. Generate to update results.')
     def load_example(self):
         self.load_config(json.loads(Path(__file__).with_name('example.json').read_text()))
+
+    def load_default_offerings(self):
+        if self.busy:
+            return
+        base = json.loads(Path(__file__).with_name('btech_university.json').read_text(encoding='utf-8'))
+        workbook = Path(__file__).with_name('btech_years_2_3_offerings.xlsx')
+        try:
+            config, _ = build_config(workbook, base)
+            self.load_config(config)
+        except (OSError, ValueError) as error:
+            self.load_config(base)
+            self.status.set(f'Default workbook could not load. Older B.Tech. configuration loaded. {error}')
+            return
+        self.status.set('Year 2 and Year 3 offerings loaded. Generate to create the timetable.')
 
     def course_cohorts(self, row):
         metadata = self.base_config.get('cohort_metadata', {})
@@ -691,6 +708,69 @@ class App(tk.Tk):
             tree.see(item)
         self.status.set(f'{tree.set(item, "Course")} now has two 90-minute blocks. Generate to apply.')
 
+    def edit_elective_groups(self):
+        tree = self.courses.tree
+        selection = tree.selection()
+        if not selection:
+            self.status.set('Select a course to set its elective groups.')
+            return
+        offering = offering_name(tree.set(selection[0], 'Course'))
+        column = 'Elective groups (JSON)'
+        required, ungrouped = '(Required)', '(Ungrouped elective)'
+        choices, current, related = {}, {}, []
+        try:
+            for item in self.courses.row_order:
+                groups = json.loads(tree.set(item, column) or '{}')
+                if not isinstance(groups, dict):
+                    raise ValueError('Elective groups must map cohorts to group names.')
+                for cohort, group in groups.items():
+                    choices.setdefault(cohort, set()).add(group)
+                if offering_name(tree.set(item, 'Course')) != offering:
+                    continue
+                cohorts = [b.strip() for b in tree.set(item, 'Branches (comma-separated)').split(',') if b.strip()]
+                legacy = {b.strip() for b in tree.set(item, 'Elective cohorts').split(',')}
+                related.append((item, cohorts))
+                for cohort in cohorts:
+                    value = groups.get(cohort, ungrouped if cohort in legacy else required)
+                    previous = current.get(cohort, required)
+                    if value != required or previous == required:
+                        current[cohort] = value
+        except (ValueError, TypeError) as error:
+            messagebox.showerror('Elective groups', str(error), parent=self)
+            return
+
+        dialog = tk.Toplevel(self)
+        dialog.title('Elective groups')
+        dialog.transient(self)
+        dialog.grab_set()
+        form = ttk.Frame(dialog, padding=14)
+        form.pack(fill='both', expand=True)
+        ttk.Label(form, text=offering, wraplength=480).pack(anchor='w')
+        ttk.Label(form, text='Pick or type a group name for each cohort. Courses in the same group are alternatives.',
+                  wraplength=480).pack(anchor='w', pady=(4, 10))
+        fields = {}
+        for cohort, value in sorted(current.items()):
+            row = ttk.Frame(form)
+            row.pack(fill='x', pady=3)
+            ttk.Label(row, text=cohort, width=20).pack(side='left')
+            field = tk.StringVar(value=value)
+            fields[cohort] = field
+            ttk.Combobox(row, textvariable=field, values=(required, ungrouped, *sorted(choices.get(cohort, ()))),
+                         width=33).pack(side='left', fill='x', expand=True)
+
+        def save():
+            values = {cohort: field.get().strip() for cohort, field in fields.items()}
+            for item, cohorts in related:
+                groups = {b: values[b] for b in cohorts if values[b] not in ('', required, ungrouped)}
+                tree.set(item, column, json.dumps(groups) if groups else '')
+                tree.set(item, 'Elective cohorts', ', '.join(b for b in cohorts if values[b] == ungrouped))
+            self.courses.apply_sort()
+            self.status.set('Elective groups updated. Generate to apply them to the timetable.')
+            dialog.destroy()
+
+        ttk.Button(form, text='Save', command=save).pack(anchor='e', pady=(10, 0))
+        dialog.bind('<Escape>', lambda event: dialog.destroy())
+
     def config(self):
         def split(s): return [x.strip() for x in s.split(',') if x.strip()]
         def mapping(rows):
@@ -708,7 +788,7 @@ class App(tk.Tk):
         if 'cohort_metadata' in self.base_config:
             c['cohort_metadata'] = {b: info for b, info in self.base_config['cohort_metadata'].items()
                                     if b in c['branches']}
-        for name,bs,teachers,h,n,ids,dur,kind,groups,allowed,electives in self.courses.rows():
+        for name,bs,teachers,h,n,ids,dur,kind,groups,allowed,electives,choices in self.courses.rows():
             row=dict(name=name,branches=split(bs),hours=num(h),duration=num(dur or 1),room_type=kind or 'classroom')
             if split_faculty(str(teachers)): row['faculty']=split_faculty(str(teachers))
             if groups: row['groups']=json.loads(groups)
@@ -716,6 +796,7 @@ class App(tk.Tk):
             if n: row['students']=int(n)
             if ids: row['student_ids']=split(ids)
             if electives: row['elective_cohorts']=split(electives)
+            if choices: row['elective_groups']=json.loads(choices)
             c['courses'].append(row)
         prepare(c); return c
     def import_offerings(self):
